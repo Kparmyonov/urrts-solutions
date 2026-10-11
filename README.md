@@ -19,6 +19,7 @@ urrts-solutions/
 **Один раз:**
 
 1. `C:\Users\<имя>\.wslconfig`, затем `wsl --shutdown` в PowerShell:
+
    ```ini
    [wsl2]
    memory=12GB
@@ -26,6 +27,7 @@ urrts-solutions/
    ```
 2. Docker Desktop → Settings → Resources → WSL integration → включить Ubuntu.
 3. Клонировать в файловую систему Ubuntu (не в `/mnt/c`) и собрать образ:
+
    ```bash
    git clone https://github.com/Kparmyonov/urrts-solutions.git ~/urrts-solutions
    cd ~/urrts-solutions/docker
