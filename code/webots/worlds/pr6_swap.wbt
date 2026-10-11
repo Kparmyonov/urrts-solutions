@@ -23,8 +23,8 @@ Floor {
   tileSize 0.25 0.25
 }
 DEF R0 E-puck {
-  translation 0.6055 -0.0092 0
-  rotation 0 0 1 3.1340
+  translation 0.6138 -0.0136 0
+  rotation 0 0 1 3.1304
   name "e-puck 0"
   controller "urrts_epuck"
   controllerArgs [ "id=0" "mode=swap" "goal=-0.6000,0.0000" "dsafe=0.12" "gamma=2.0" "radio=1.0" "vmax=0.1" ]
@@ -37,8 +37,8 @@ DEF R0 E-puck {
   ]
 }
 DEF R1 E-puck {
-  translation 0.4059 0.4049 0
-  rotation 0 0 1 -2.3568
+  translation 0.4266 0.4190 0
+  rotation 0 0 1 -2.3607
   name "e-puck 1"
   controller "urrts_epuck"
   controllerArgs [ "id=1" "mode=swap" "goal=-0.4243,-0.4243" "dsafe=0.12" "gamma=2.0" "radio=1.0" "vmax=0.1" ]
@@ -51,8 +51,8 @@ DEF R1 E-puck {
   ]
 }
 DEF R2 E-puck {
-  translation 0.0125 0.6165 0
-  rotation 0 0 1 -1.5811
+  translation -0.0114 0.5954 0
+  rotation 0 0 1 -1.5613
   name "e-puck 2"
   controller "urrts_epuck"
   controllerArgs [ "id=2" "mode=swap" "goal=-0.0000,-0.6000" "dsafe=0.12" "gamma=2.0" "radio=1.0" "vmax=0.1" ]
@@ -65,8 +65,8 @@ DEF R2 E-puck {
   ]
 }
 DEF R3 E-puck {
-  translation -0.4200 0.4334 0
-  rotation 0 0 1 -0.7933
+  translation -0.4271 0.4287 0
+  rotation 0 0 1 -0.7863
   name "e-puck 3"
   controller "urrts_epuck"
   controllerArgs [ "id=3" "mode=swap" "goal=0.4243,-0.4243" "dsafe=0.12" "gamma=2.0" "radio=1.0" "vmax=0.1" ]
@@ -79,8 +79,8 @@ DEF R3 E-puck {
   ]
 }
 DEF R4 E-puck {
-  translation -0.5983 0.0174 0
-  rotation 0 0 1 -0.0145
+  translation -0.5905 -0.0194 0
+  rotation 0 0 1 0.0163
   name "e-puck 4"
   controller "urrts_epuck"
   controllerArgs [ "id=4" "mode=swap" "goal=0.6000,-0.0000" "dsafe=0.12" "gamma=2.0" "radio=1.0" "vmax=0.1" ]
@@ -93,8 +93,8 @@ DEF R4 E-puck {
   ]
 }
 DEF R5 E-puck {
-  translation -0.4116 -0.4442 0
-  rotation 0 0 1 0.8045
+  translation -0.4341 -0.4201 0
+  rotation 0 0 1 0.7772
   name "e-puck 5"
   controller "urrts_epuck"
   controllerArgs [ "id=5" "mode=swap" "goal=0.4243,0.4243" "dsafe=0.12" "gamma=2.0" "radio=1.0" "vmax=0.1" ]
@@ -107,8 +107,8 @@ DEF R5 E-puck {
   ]
 }
 DEF R6 E-puck {
-  translation 0.0143 -0.6187 0
-  rotation 0 0 1 1.5825
+  translation -0.0167 -0.5801 0
+  rotation 0 0 1 1.5567
   name "e-puck 6"
   controller "urrts_epuck"
   controllerArgs [ "id=6" "mode=swap" "goal=0.0000,0.6000" "dsafe=0.12" "gamma=2.0" "radio=1.0" "vmax=0.1" ]
@@ -121,8 +121,8 @@ DEF R6 E-puck {
   ]
 }
 DEF R7 E-puck {
-  translation 0.4335 -0.4372 0
-  rotation 0 0 1 2.3540
+  translation 0.4376 -0.4428 0
+  rotation 0 0 1 2.3532
   name "e-puck 7"
   controller "urrts_epuck"
   controllerArgs [ "id=7" "mode=swap" "goal=-0.4243,0.4243" "dsafe=0.12" "gamma=2.0" "radio=1.0" "vmax=0.1" ]
