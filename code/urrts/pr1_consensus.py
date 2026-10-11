@@ -13,7 +13,7 @@ import numpy as np
 def laplacian(A):
     """Лапласиан L = D − A взвешенного неориентированного графа."""
     # >>> STUDENT ПР1-шаг1: L = D − A, где D — диагональная матрица степеней (сумм строк A).
-    raise NotImplementedError("ПР1-шаг1: laplacian")
+    return np.diag(A.sum(axis=1)) - A
     # <<< STUDENT
 
 
@@ -22,7 +22,11 @@ def algebraic_connectivity(A):
     λ₂ > 0 тогда и только тогда, когда граф связен (теорема Фидлера)."""
     # >>> STUDENT ПР1-шаг1: собственные числа симметричной матрицы — np.linalg.eigvalsh (уже отсортированы).
     # >>> Для графа из одной вершины верните 0.0.
-    raise NotImplementedError("ПР1-шаг1: algebraic_connectivity")
+    if A.shape[0] < 2:
+        return 0.0
+    lambdas = np.linalg.eigvalsh(laplacian(A))
+    lamda2 = float(lambdas[1])
+    return max(lamda2, 0.0)
     # <<< STUDENT
 
 
