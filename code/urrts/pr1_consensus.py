@@ -86,7 +86,9 @@ def connectivity_weight(d, radius):
     (Ji, Egerstedt, 2007). Вес растёт до бесконечности при d → R,
     поэтому ребро, существовавшее в начале, не рвётся."""
     # >>> STUDENT ПР1-шаг4: формула выше; при d ≥ R верните 0.0 (ребра нет).
-    raise NotImplementedError("ПР1-шаг4: connectivity_weight")
+    if d >= radius:
+        return 0.0
+    return (2*radius - d) / (radius - d)**2
     # <<< STUDENT
 
 
@@ -95,7 +97,13 @@ def rendezvous_velocity(p, A_init, radius, gain=1.0):
     НАЧАЛЬНОГО графа A_init (новые рёбра не добавляются — это гарантирует,
     что ни одно из исходных рёбер не порвётся)."""
     # >>> STUDENT ПР1-шаг4: цикл по рёбрам A_init; dᵢⱼ = ‖pᵢ − pⱼ‖, вес connectivity_weight.
-    raise NotImplementedError("ПР1-шаг4: rendezvous_velocity")
+    p = np.asarray(p, dtype=float)
+    u = np.zeros_like(p)
+    for i, j in zip(*np.nonzero(A_init)):
+        diff = p[i] - p[j]
+        d = float(np.linalg.norm(diff))
+        u[i] -= gain*connectivity_weight(d, radius)*diff
+    return u
     # <<< STUDENT
 
 
