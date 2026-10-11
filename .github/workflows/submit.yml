@@ -1,0 +1,36 @@
+name: Submission check
+
+on:
+  push:
+    tags: ["pr[1-6]", "hw[1-4]"]
+
+jobs:
+  submission:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y git \
+          python3-pytest \
+          python3-colcon-common-extensions \
+          python3-numpy \
+          python3-scipy \
+          python3-matplotlib
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Trust the workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Check submission requirements
+        env:
+          TAG: ${{ github.ref_name }}
+        run: bash scripts/check_requirements.sh "$TAG"
+
+      - name: Show logs
+        if: failure()
+        run: cat /tmp/urrts_req.*/*.txt
