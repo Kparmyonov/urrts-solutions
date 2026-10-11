@@ -3,12 +3,20 @@
 #   pr1…pr6 — практикум, hw1…hw4 — этапы ДЗ. Несуществующий тег = работа ещё не сдана (TODO).
 # Для каждого тега код извлекается во временную папку (git worktree), рабочая копия не трогается.
 #
-#   scripts/check_requirements.sh           — всё, включая перезапуск экспериментов
-#   scripts/check_requirements.sh --fast    — без перезапуска экспериментов
+#   scripts/check_requirements.sh            — все теги, включая перезапуск экспериментов
+#   scripts/check_requirements.sh --fast     — без перезапуска экспериментов
+#   scripts/check_requirements.sh pr2        — только один тег (так его вызывает CI на push тега)
 #   SEED=17 — зерно (номер бригады), по умолчанию 17
 set -u
 source "$(dirname "$0")/lib.sh"
-FAST=0; [ "${1:-}" = "--fast" ] && FAST=1
+FAST=0; ONLY=""
+for a in "$@"; do
+  case "$a" in
+    --fast) FAST=1 ;;
+    pr[1-6]|hw[1-4]) ONLY="$a" ;;
+    *) echo "неизвестный аргумент: $a (ожидается --fast или тег pr1…pr6, hw1…hw4)"; exit 2 ;;
+  esac
+done
 cd "$ROOT" || exit 1
 command -v git >/dev/null || { echo "нужен git (добавьте его в Dockerfile)"; exit 1; }
 LOG="$(mktemp -d /tmp/urrts_req.XXXX)"
@@ -36,10 +44,14 @@ else
   ok "файлы тестов без локальных изменений"
 fi
 
+has_tag() { git rev-parse -q --verify "refs/tags/$1" >/dev/null; }
+if [ -n "$ONLY" ] && ! has_tag "$ONLY"; then fail "тега $ONLY нет"; summary; exit 1; fi
+
 for N in 1 2 3 4 5 6; do
   tag="pr$N"
+  [ -n "$ONLY" ] && [ "$ONLY" != "$tag" ] && continue
   section "ПР$N (тег $tag)"
-  if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then todo "тега нет — работа не сдана"; continue; fi
+  if ! has_tag "$tag"; then todo "тега нет — работа не сдана"; continue; fi
   ok "тег на коммите $(git rev-parse --short "$tag^{commit}")"
 
   # 1. тесты на теге не изменены
@@ -101,13 +113,16 @@ for N in 1 2 3 4 5 6; do
   fi
 done
 
-section "ДЗ (теги hw1…hw4)"
+case "$ONLY" in pr*) echo; echo "Подробный вывод: $LOG"; summary; exit $? ;; esac
+HW_TAGS="hw1 hw2 hw3 hw4"; [ -n "$ONLY" ] && HW_TAGS="$ONLY"
+section "ДЗ (теги ${HW_TAGS// /, })"
 last=""
-for N in 1 2 3 4; do
-  if git rev-parse -q --verify "refs/tags/hw$N" >/dev/null; then ok "тег hw$N"; last="hw$N"; else todo "тега hw$N нет"; fi
+for tag in $HW_TAGS; do
+  if has_tag "$tag"; then ok "тег $tag"; last="$tag"; else todo "тега $tag нет"; fi
 done
-for tag in hw3 hw4; do
-  git rev-parse -q --verify "refs/tags/$tag" >/dev/null || continue
+for tag in $HW_TAGS; do
+  case "$tag" in hw3|hw4) ;; *) continue ;; esac     # тесты ядер обязаны проходить с этапа 3
+  has_tag "$tag" || continue
   for f in $(grep ' hw/urrts_ws/src/urrts_fleet/test/' scripts/tests.sha256 | cut -d' ' -f3); do
     want=$(grep " $f$" scripts/tests.sha256 | cut -d' ' -f1)
     [ "$(git show "$tag:$f" | sha256sum | cut -d' ' -f1)" = "$want" ] || fail "$tag: $f изменён"
