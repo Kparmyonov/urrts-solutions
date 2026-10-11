@@ -19,6 +19,7 @@ urrts-solutions/
 **Один раз:**
 
 1. `C:\Users\<имя>\.wslconfig`, затем `wsl --shutdown` в PowerShell:
+
    ```ini
    [wsl2]
    memory=12GB
@@ -26,6 +27,7 @@ urrts-solutions/
    ```
 2. Docker Desktop → Settings → Resources → WSL integration → включить Ubuntu.
 3. Клонировать в файловую систему Ubuntu (не в `/mnt/c`) и собрать образ:
+
    ```bash
    git clone https://github.com/Kparmyonov/urrts-solutions.git ~/urrts-solutions
    cd ~/urrts-solutions/docker
@@ -84,7 +86,7 @@ scripts/check_env.sh
 | Когда | Workflow | Что проверяет |
 |---|---|---|
 | каждый Pull Request в `main` | `PR checks` | тесты преподавателя не изменены; тесты практикума и ядер ДЗ (недописанные шаги допустимы, сломанные — нет); ruff; чистота репозитория |
-| push тега `pr1`…`pr6`, `hw1`…`hw4` | `Submission check` | требования сдачи для тега: тесты проходят, результаты и журналы Webots закоммичены, числа воспроизводятся с seed 17 |
+| push тега `pr1`…`pr6`, `hw1`…`hw4` | `Submission check` | требования сдачи для тега: тесты проходят, результаты и журналы Webots закоммичены, числа воспроизводятся с seed 7 |
 
 Статусы в выводе: `OK`, `TODO` — шаг ещё не написан, `PART` — в работе, `WARN` — замечание, `FAIL` — исправить. Пайплайн падает только на `FAIL`.
 
@@ -107,9 +109,9 @@ scripts/check_env.sh
 |---|---|
 | `python3 -m unittest tests.test_pr1 -v` | все тесты работы |
 | `python3 -m unittest tests.test_pr1.Step2Consensus -v` | тесты одного шага |
-| `python3 experiments/pr1.py --seed 17` | эксперименты → `code/reports/пр1/` |
-| `python3 webots/run.py run pr1_formation --seed 17` | прогон Webots без окна → `code/reports/webots/` |
-| `python3 webots/run.py show pr1_formation --seed 17` | открыть сцену в окне |
+| `python3 experiments/pr1.py --seed 7` | эксперименты → `code/reports/пр1/` |
+| `python3 webots/run.py run pr1_formation --seed 7` | прогон Webots без окна → `code/reports/webots/` |
+| `python3 webots/run.py show pr1_formation --seed 7` | открыть сцену в окне |
 
 **ДЗ** (в контейнере, `~/ws/hw/urrts_ws`):
 
