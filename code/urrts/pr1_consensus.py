@@ -35,14 +35,17 @@ def max_consensus_step(A):
     с положительной диагональю: ε < 1 / Δ_max (Δ_max — наибольшая степень).
     Возвращает 1 / Δ_max (граница, сам шаг берут строго меньше)."""
     # >>> STUDENT ПР1-шаг2: наибольшая взвешенная степень; для графа без рёбер верните np.inf.
-    raise NotImplementedError("ПР1-шаг2: max_consensus_step")
+    d_max = A.sum(axis=1).max()
+    if d_max == 0.0:
+        return np.inf
+    return 1/d_max
     # <<< STUDENT
 
 
 def consensus_step(x, A, eps):
     """Один шаг x⁺ = x − εLx. x — вектор (N,) или матрица (N, d) состояний."""
     # >>> STUDENT ПР1-шаг2: реализуйте через лапласиан; для (N, d) — по каждому столбцу (L @ x так и работает).
-    raise NotImplementedError("ПР1-шаг2: consensus_step")
+    return x - eps*(laplacian(A) @ x)
     # <<< STUDENT
 
 
