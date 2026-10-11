@@ -6,7 +6,7 @@
 #   scripts/check_requirements.sh            — все теги, включая перезапуск экспериментов
 #   scripts/check_requirements.sh --fast     — без перезапуска экспериментов
 #   scripts/check_requirements.sh pr2        — только один тег (так его вызывает CI на push тега)
-#   SEED=17 — зерно (номер бригады), по умолчанию 17
+#   SEED=7 — зерно (номер бригады), по умолчанию 7
 set -u
 source "$(dirname "$0")/lib.sh"
 FAST=0; ONLY=""
