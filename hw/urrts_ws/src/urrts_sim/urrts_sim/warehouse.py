@@ -50,7 +50,7 @@ class Warehouse:
     def path(self, start, goal):
         """Кратчайший путь по клеткам (A*, 4-связность) или None."""
         start, goal = tuple(start), tuple(goal)
-        h = lambda a: abs(a[0] - goal[0]) + abs(a[1] - goal[1])
+        h = lambda a: abs(a[0] - goal[0]) + abs(a[1] - goal[1])  # noqa: E731
         openq = [(h(start), 0, start)]
         parent = {start: None}
         g = {start: 0}

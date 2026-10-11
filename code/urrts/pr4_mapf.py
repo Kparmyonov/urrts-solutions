@@ -21,8 +21,8 @@
     ('v', a, b, клетка, t)      — агенты a и b в одной клетке в момент t;
     ('e', a, b, u, w, t)        — a идёт u→w, b идёт w→u, прибытие в момент t (обмен местами).
 """
-import heapq
-import itertools
+import heapq  # noqa: F401
+import itertools  # noqa: F401
 
 import numpy as np
 

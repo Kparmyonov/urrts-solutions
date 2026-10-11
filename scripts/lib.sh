@@ -29,9 +29,8 @@ summary() {
   [ "$N_FAIL" -eq 0 ]
 }
 
-# ROS 2 в неинтерактивном bash не подключён (~/.bashrc не читается) — подключаем сами.
 source_ros() {
-  if [ -z "${ROS_DISTRO:-}" ] && [ -f /opt/ros/jazzy/setup.bash ]; then
+  if [ -z "${AMENT_PREFIX_PATH:-}" ] && [ -f /opt/ros/jazzy/setup.bash ]; then
     set +u; source /opt/ros/jazzy/setup.bash; set -u
   fi
 }

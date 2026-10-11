@@ -13,7 +13,7 @@
     2(pᵢ − pⱼ)ᵀ uᵢ ≥ −γ h / 2   (Wang, Li, Egerstedt, 2017; так работает Robotarium).
 Ограничение записывается как aᵀu ≥ b.
 """
-import itertools
+import itertools  # noqa: F401
 
 import numpy as np
 

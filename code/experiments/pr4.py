@@ -3,7 +3,7 @@
 
     python experiments/pr4.py [--seed N] [--out каталог] [--quick]
 """
-import itertools
+import itertools  # noqa: F401
 import os
 import time
 

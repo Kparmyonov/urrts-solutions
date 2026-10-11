@@ -1,0 +1,4 @@
+extend-exclude = ["code/tests", "hw/urrts_ws/src/urrts_fleet/test"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "RUF100"]

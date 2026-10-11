@@ -3,8 +3,8 @@ import os
 
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402, RUF100
+import numpy as np  # noqa: E402, RUF100
 
 
 def trajectories(hist, title="", A_final=None, ax=None, goals=None):
