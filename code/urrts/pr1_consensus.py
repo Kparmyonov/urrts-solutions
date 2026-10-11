@@ -70,7 +70,8 @@ def formation_velocity(p, A, offsets, gain=1.0):
     Замена ξᵢ = pᵢ − δᵢ сводит задачу к консенсусу по ξ, поэтому формация
     собирается при любом связном графе, а её положение не задано заранее."""
     # >>> STUDENT ПР1-шаг3: выразите через laplacian и замену ξ = p − δ.
-    raise NotImplementedError("ПР1-шаг3: formation_velocity")
+    xi = np.asarray(p, dtype=float) - np.asarray(offsets, dtype=float)
+    return -gain*(laplacian(A) @ xi)
     # <<< STUDENT
 
 
