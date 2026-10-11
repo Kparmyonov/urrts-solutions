@@ -120,7 +120,7 @@ def simulate(p0, controller, steps, dt=0.05, comm=None, vmax=None,
     return hist, alive
 
 
-def unicycle_from_velocity(theta, u, l=0.03):
+def unicycle_from_velocity(theta, u, l=0.03):  # noqa: E741
     """Перевести желаемую скорость точки (ux, uy) в (v, ω) дифференциального
     привода через точку, вынесенную на l вперёд (почти тождественное
     преобразование, пособие §4.2.1)."""

@@ -10,9 +10,9 @@ jobs:
   practicum:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     container: ros:jazzy
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Install dependencies
         run: apt-get update && apt-get install -y python3-pytest python3-colcon-common-extensions
@@ -41,3 +41,37 @@ jobs:
       - name: Show test logs
         if: failure()
         run: cat /tmp/urrts_tests.*/*.txt
+
+  style:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install ruff==0.16.8
+
+      - name: Ruff
+        run: ruff check code hw
+
+      - name: Repository hygiene
+        run: |
+          if git ls-files | grep -E '(^|/)(build|install|log)/'; then
+            echo "find tracked files in build/, install/ or log/"
+            exit 1
+          fi
+
+          big=$(git ls-files -z | xargs -0 stat -c '%s %n' | awk '$1 > 50*1024*1024')
+          if [ -n "$big" ]; then
+            echo "files larger than 50 MB:"
+            echo "$big"
+            exit 1
+          fi
+
+          if git ls-files --eol | grep -E '^i/crlf'; then
+            echo "find files with CRLF in git"
+            exit 1
+          fi

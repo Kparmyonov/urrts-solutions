@@ -19,7 +19,7 @@
     mapf:       plan=<путь к JSON плана>
 """
 import json
-import math
+import math  # noqa: F401
 import os
 import sys
 
