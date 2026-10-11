@@ -19,6 +19,25 @@ jobs:
       - name: Install dependencies
         run: pip install -r code/requirements.txt
 
-      - name: Run common tests
-        working-directory: code
-        run: python -m unittest tests.test_common -v
+      - name: Run tests
+        run: bash scripts/check_tests.sh pr
+
+      - name: Show test logs
+        if: failure()
+        run: cat /tmp/urrts_tests.*/*.txt
+
+  homework:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install dependencies
+        run: apt-get update && apt-get install -y python3-pytest python3-colcon-common-extensions
+      
+      - name: Run tests
+        run: bash scripts/check_tests.sh hw
+
+      - name: Show test logs
+        if: failure()
+        run: cat /tmp/urrts_tests.*/*.txt
