@@ -39,7 +39,7 @@ source_ros() {
 # Разбор вывода unittest/pytest. Аргументы: <код возврата> <файл с выводом> <название>.
 # Печатает строку статуса; возвращает 0 для OK/TODO/PART, 1 для FAIL.
 classify() {
-  local rc="$1" out="$2" name="$3" total bad ni
+  local rc="$1" out="$2" name="$3" total bad ni passed
   if [ "$rc" -eq 0 ]; then
     total=$(grep -oE '^Ran [0-9]+|[0-9]+ passed' "$out" | grep -oE '[0-9]+' | head -1)
     ok "$name: пройдено ${total:-все}"
@@ -52,7 +52,15 @@ classify() {
   if [ -z "$bad" ]; then
     fail "$name: тесты не запустились (см. $out)"; return 1
   elif [ "$ni" -ge "$bad" ]; then
-    todo "$name: не реализовано шагов-тестов: $bad"; return 0
+    total=$(grep -oE '^Ran [0-9]+' "$out" | grep -oE '[0-9]+' | head -1)
+    passed=$(grep -oE '[0-9]+ passed' "$out" | grep -oE '[0-9]+' | head -1)
+    if [ -n "$total" ]; then
+      passed=$((total - bad))
+    else
+      passed=${passed:-0}
+      total=$((passed + bad))
+    fi
+    todo "$name: пройдено $passed из $total, не реализовано шагов-тестов: $bad"; return 0
   elif [ "$ni" -gt 0 ]; then
     part "$name: не реализовано $ni, падает $((bad - ni)) (см. $out)"; return 0
   else
