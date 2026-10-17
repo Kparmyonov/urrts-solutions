@@ -118,5 +118,16 @@ def wmsr_step(x, A, F, eps, malicious=()):
     # >>> STUDENT ПР1-шаг5: для каждого нормального i — соседи j, значения x[j];
     # >>> среди x[j] > x[i] отбросить F наибольших, среди x[j] < x[i] — F наименьших;
     # >>> x⁺ᵢ = xᵢ + ε Σ (xⱼ − xᵢ) по оставшимся.
-    raise NotImplementedError("ПР1-шаг5: wmsr_step")
+    x = np.asarray(x, dtype=float)
+    x_new = x.copy()
+    for i in range(len(x)):
+        if i in malicious:
+            continue
+        nbr = np.sort(x[A[i]>0])
+        upper = nbr[nbr > x[i]]
+        lower = nbr[nbr < x[i]]
+        equal = nbr[nbr == x[i]]
+        kept = np.concatenate([ lower[F:], equal, upper[:len(upper)-F]])
+        x_new[i] = x[i] + eps * (kept - x[i]).sum()
+    return x_new
     # <<< STUDENT
