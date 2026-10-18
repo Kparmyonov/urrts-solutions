@@ -1,0 +1,139 @@
+INFO: urrts_epuck: Starting controller: /usr/bin/python3 -u urrts_epuck.py id=0 mode=formation n=6 shape=hexagon size=0.2 radio=0.7 vmax=0.1 stale=0.5
+INFO: urrts_epuck: Starting controller: /usr/bin/python3 -u urrts_epuck.py id=1 mode=formation n=6 shape=hexagon size=0.2 radio=0.7 vmax=0.1 stale=0.5
+INFO: urrts_epuck: Starting controller: /usr/bin/python3 -u urrts_epuck.py id=2 mode=formation n=6 shape=hexagon size=0.2 radio=0.7 vmax=0.1 stale=0.5
+INFO: urrts_epuck: Starting controller: /usr/bin/python3 -u urrts_epuck.py id=3 mode=formation n=6 shape=hexagon size=0.2 radio=0.7 vmax=0.1 stale=0.5
+INFO: urrts_epuck: Starting controller: /usr/bin/python3 -u urrts_epuck.py id=4 mode=formation n=6 shape=hexagon size=0.2 radio=0.7 vmax=0.1 stale=0.5
+INFO: urrts_epuck: Starting controller: /usr/bin/python3 -u urrts_epuck.py id=5 mode=formation n=6 shape=hexagon size=0.2 radio=0.7 vmax=0.1 stale=0.5
+INFO: urrts_supervisor: Starting controller: /usr/bin/python3 -u urrts_supervisor.py n=6 name=pr1_formation duration=60 shape=hexagon size=0.2
+INFO: urrts_epuck: Terminating.
+INFO: urrts_epuck: Terminating.
+INFO: urrts_epuck: Terminating.
+INFO: urrts_epuck: Terminating.
+INFO: urrts_epuck: Terminating.
+INFO: urrts_epuck: Terminating.
+INFO: urrts_supervisor: Terminating.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R0 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R0 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R0 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R0 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R0 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R0 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R4 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R4 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R5 E-puck > HingeJoint EPUCK_RIGHT_WHEEL > RotationalMotor "right wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R1 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R2 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
+WARNING: DEF R3 E-puck > HingeJoint EPUCK_LEFT_WHEEL > RotationalMotor "left wheel motor": The requested velocity 6.28 exceeds 'maxVelocity' = 6.28.
