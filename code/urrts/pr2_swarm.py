@@ -22,7 +22,24 @@ def boids_acceleration(p, v, i, r_sep, r_view, w_sep=0.05, w_ali=5.0, w_coh=0.1)
     сплочение:    p̄ соседей − pᵢ.
     Без соседей ускорение нулевое. Итог — взвешенная сумма трёх векторов."""
     # >>> STUDENT ПР2-шаг1: реализуйте по формулам; расстояние до себя исключите.
-    raise NotImplementedError("ПР2-шаг1: boids_acceleration")
+    p = np.asarray(p, dtype=float)
+    v = np.asarray(v, dtype=float)
+    dist = np.linalg.norm(p - p[i], axis=1)
+    mask = dist < r_view
+    mask[i] = False
+    mask_sep = dist < r_sep
+    mask_sep[i] = False
+    v_sep = ((p[i] - p[mask_sep])/
+             (np.linalg.norm(p[i] - p[mask_sep], axis=1, keepdims=True))**2).sum(axis=0)
+
+    if (mask.sum() != 0):
+        v_ali = v[mask].mean(axis=0) - v[i]
+        v_coh = p[mask].mean(axis=0) - p[i]
+    else:
+        v_ali = np.zeros(2)
+        v_coh = np.zeros(2)
+
+    return w_sep*v_sep + w_ali*v_ali + w_coh*v_coh
     # <<< STUDENT
 
 
@@ -45,7 +62,12 @@ def polarization(v):
     """Параметр порядка φ = ‖Σ vᵢ‖ / Σ ‖vᵢ‖ ∈ [0, 1]:
     1 — все движутся в одну сторону, около 0 — хаотическое движение."""
     # >>> STUDENT ПР2-шаг2: при нулевой сумме модулей верните 0.0.
-    raise NotImplementedError("ПР2-шаг2: polarization")
+    v = np.asarray(v, dtype=float)
+    norms = (np.linalg.norm(v, axis=1)).sum()
+    if norms == 0.0:
+        return 0.0
+    else:
+        return np.linalg.norm(v.sum(axis=0))/norms
     # <<< STUDENT
 
 
@@ -57,7 +79,22 @@ def vicsek_step(p, theta, speed, radius, eta, box, rng):
     Расстояние на торе: разность координат приводится к [−box/2, box/2]."""
     # >>> STUDENT ПР2-шаг2: средний угол — через atan2 от сумм синусов и косинусов.
     # >>> Шум: rng.uniform(-eta / 2, eta / 2, size=N).
-    raise NotImplementedError("ПР2-шаг2: vicsek_step")
+    p = np.asarray(p, dtype=float)
+    theta = np.asarray(theta, dtype=float)
+    n = len(p)
+
+    diff = p[:, None, :] - p[None, :, :]
+    diff -= box * np.round(diff / box)
+    dist = np.linalg.norm(diff, axis=2)
+    neighbors = dist < radius
+
+    sum_cos = neighbors.astype(float) @ np.cos(theta)
+    sum_sin = neighbors.astype(float) @ np.sin(theta)
+
+    theta_new = np.arctan2(sum_sin, sum_cos) + rng.uniform(-eta / 2, eta / 2, size=n)
+    p_new = (p + speed * np.c_[np.cos(theta_new), np.sin(theta_new)]) % box
+
+    return p_new, theta_new
     # <<< STUDENT
 
 
@@ -92,7 +129,27 @@ def pso_velocity(x, v, pbest, pbest_val, neigh, rng, w=0.72, c1=1.49, c2=1.49, v
     При vmax не None модуль скорости каждого робота ограничивается vmax."""
     # >>> STUDENT ПР2-шаг3: lbest — по индексу argmax pbest_val внутри окрестности;
     # >>> случайные числа: r1 = rng.random((N, 2)), затем r2 = rng.random((N, 2)).
-    raise NotImplementedError("ПР2-шаг3: pso_velocity")
+    x = np.asarray(x, dtype=float)
+    v = np.asarray(v, dtype=float)
+    pbest = np.asarray(pbest, dtype=float)
+    pbest_val = np.asarray(pbest_val, dtype=float)
+    n = len(x)
+
+    lbest = np.empty_like(x)
+    for i in range(n):
+        idx = neigh[i]
+        best = idx[np.argmax(pbest_val[idx])]
+        lbest[i] = pbest[best]
+
+    r1 = rng.random((n, 2))
+    r2 = rng.random((n, 2))
+
+    v_new = w*v + c1*r1*(pbest - x) + c2*r2*(lbest - x)
+
+    if vmax is not None:
+        speed = np.linalg.norm(v_new, axis=1, keepdims=True)
+        v_new = v_new * np.minimum(speed, vmax) / np.maximum(speed, 1e-12)
+    return v_new
     # <<< STUDENT
 
 
@@ -126,7 +183,12 @@ def repulsion(x, d_min, gain=1.0):
     """Отталкивание роботов ближе d_min: Σⱼ gain·(d_min − d)·(xᵢ − xⱼ)/d.
     У частиц PSO нет тел; у роботов есть — без этого члена рой «слипается»."""
     # >>> STUDENT ПР2-шаг4: пары с d < 1e-9 (совпадающие позиции) пропустите.
-    raise NotImplementedError("ПР2-шаг4: repulsion")
+    x = np.asarray(x, dtype=float)
+    diff = x[:, None, :] - x[None, :, :]
+    d = np.linalg.norm(diff, axis=2)
+    mask = (d < d_min) & (d > 1e-9)
+    coef = np.where(mask, gain * (d_min - d) / np.maximum(d, 1e-12), 0.0)
+    return (coef[:, :, None] * diff).sum(axis=1)
     # <<< STUDENT
 
 
