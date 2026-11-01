@@ -6,7 +6,7 @@
 urrts-solutions/
 ├── code/      практикум ПР1–ПР6 (копия 05_Практикум/code)
 ├── hw/        домашнее задание (копия 06_ДЗ/code, рабочее пространство ROS 2)
-├── docker/    Dockerfile, compose.yaml
+├── docker/    Dockerfile, compose.yaml и добавки compose.*.yaml (WSLg, NVIDIA, Linux)
 ├── scripts/   проверки окружения, тестов и требований сдачи
 ├── reports/   отчёты бригады
 └── .github/   CI: pr.yml (Pull Request), submit.yml (теги сдачи)
@@ -30,9 +30,12 @@ urrts-solutions/
 
    ```bash
    git clone https://github.com/Kparmyonov/urrts-solutions.git ~/urrts-solutions
-   cd ~/urrts-solutions/docker
-   UID=$(id -u) GID=$(id -g) docker compose build
+   cd ~/urrts-solutions
+   scripts/setup_docker.sh
+   cd docker && docker compose build
    ```
+
+   `scripts/setup_docker.sh` запускается на хосте один раз на каждой машине. Он определяет, WSL это или родной Linux и есть ли NVIDIA, и записывает `docker/.env` (в git не попадает): список нужных `compose.*.yaml`, `HOST_UID` и `HOST_GID`. Дальше команды везде одинаковые, без флагов `-f`. На другой машине (другой uid, нет видеокарты) просто запустите скрипт заново.
 4. Проверить окружение (раздел 3).
 
 **Каждый раз:**
@@ -98,9 +101,10 @@ scripts/check_env.sh
 
 | Команда | Зачем |
 |---|---|
+| `docker compose config` | показать итоговую конфигурацию (какие файлы и переменные подключены) |
 | `docker compose run --rm urrts` | войти в контейнер |
 | `docker compose run --rm urrts <команда>` | выполнить одну команду и выйти, например `scripts/check_env.sh` |
-| `UID=$(id -u) GID=$(id -g) docker compose build` | пересобрать образ после правки Dockerfile |
+| `docker compose build` | пересобрать образ после правки Dockerfile |
 | `docker volume rm docker_webots-cache docker_webots-config` | сбросить кэш и настройки Webots |
 
 **Практикум** (в контейнере, `~/ws/code`):
@@ -144,15 +148,17 @@ scripts/check_env.sh
 |---|---|
 | `docker: command not found` в Ubuntu | включить WSL integration (раздел 1, п. 2), открыть терминал заново |
 | `unable to open display :0` | контейнер запущен не через `docker compose`, или не смонтированы `/tmp/.X11-unix` и `/mnt/wslg` |
-| `glxinfo` в контейнере показывает `llvmpipe` | нет `GALLIUM_DRIVER=d3d12` в `compose.yaml` |
+| `glxinfo` в контейнере показывает `llvmpipe` | без NVIDIA это нормально. С NVIDIA: `scripts/setup_docker.sh` на хосте, в `docker/.env` должен быть `compose.nvidia-wsl.yaml` |
 | Webots: «GPU vendor is Microsoft Corporation», эффекты выключены | ложная тревога (так называется драйвер d3d12); вернуть тени в Tools → Preferences → OpenGL |
 | Webots: `Cannot download ... header compression context` / `Connection closed` | GitHub рвёт параллельные загрузки; закрыть Webots и запустить снова, докачает |
 | Окно Webots медленное (< 1.0x) | так работает WSLg; выключить тени и ambient occlusion, уменьшить окно. На `run.py run` не влияет |
-| Огромный курсор в Webots | `XCURSOR_SIZE` в `compose.yaml` под свой экран |
-| Файлы из контейнера принадлежат root | образ собран не с вашим uid — пересобрать командой из раздела 1 |
+| Огромный курсор в Webots | `XCURSOR_SIZE` в `docker/compose.yaml` под свой экран |
+| Файлы из контейнера принадлежат root | образ собран не с вашим uid — `scripts/setup_docker.sh`, затем `docker compose build --no-cache` |
 | `~/.cache` или `~/.config` в контейнере принадлежат root | тома созданы старым образом — удалить тома (раздел 4) |
 | `CRLF will be replaced by LF` при `git add` | редактор сохраняет с окончаниями Windows; VS Code → Files: Eol = `\n` |
 | `/bin/bash^M: bad interpreter` | файл с CRLF: `sed -i 's/\r$//' <файл>` |
 | `push declined due to repository rule violations` | push в `main` запрещён — работать через ветку и PR |
 | `gh auth login`: `slow_down` | `gh` из репозитория Ubuntu (2.45) устарел — поставить официальный (cli.github.com) |
+| `nvidia ... prestart hook` / `no adapters were found` при запуске | в `docker/.env` подключён `compose.nvidia-wsl.yaml`, а видеокарты нет — `scripts/setup_docker.sh` заново |
+| `unable to open display`, нет `docker/.env` | не запускался `scripts/setup_docker.sh` |
 | Тест или прогон падает с `NotImplementedError` | шаг ещё не написан, это нормально |

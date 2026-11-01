@@ -1,0 +1,10 @@
+# Добавка для родной Ubuntu с X11 (на будущее, НЕ проверялась).
+# Нужно разрешить контейнеру доступ к X-серверу: xhost +local:   (на хосте).
+# GPU на родном Linux — отдельная тема (nvidia-container-toolkit), здесь её нет.
+services:
+  urrts:
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - GALLIUM_DRIVER=llvmpipe

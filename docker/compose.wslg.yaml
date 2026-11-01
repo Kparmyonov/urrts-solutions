@@ -1,0 +1,14 @@
+# Добавка для Windows + WSL2: окна показывает WSLg (X11 и Wayland).
+# По умолчанию — программный рендеринг llvmpipe: он работает на любой машине.
+# Если есть NVIDIA, следующий файл (compose.nvidia-wsl.yaml) переопределит
+# GALLIUM_DRIVER на d3d12 — выигрывает файл, указанный в COMPOSE_FILE позже.
+services:
+  urrts:
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /mnt/wslg:/mnt/wslg
+    environment:
+      - DISPLAY=:0
+      - WAYLAND_DISPLAY=wayland-0
+      - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
+      - GALLIUM_DRIVER=llvmpipe

@@ -10,7 +10,7 @@ if [ -f /.dockerenv ]; then ok "запущено в контейнере"; else 
 # uid владельца репозитория должен совпадать с нашим — иначе файлы из контейнера будут чужими
 repo_uid=$(stat -c %u "$ROOT"); my_uid=$(id -u)
 if [ "$repo_uid" = "$my_uid" ]; then ok "uid $my_uid совпадает с владельцем репозитория"
-else fail "uid в контейнере $my_uid, владелец репозитория $repo_uid: пересоберите образ с UID=\$(id -u)"; fi
+else fail "uid в контейнере $my_uid, владелец репозитория $repo_uid: запустите scripts/setup_docker.sh (на хосте) и docker compose build"; fi
 
 for d in "$HOME/.cache" "$HOME/.config"; do
   if [ -w "$d" ]; then ok "$d доступен на запись"
@@ -51,7 +51,7 @@ if ! command -v glxinfo >/dev/null; then
 elif ! r=$(glxinfo -B 2>/dev/null | grep 'renderer string'); then
   warn "нет доступа к дисплею: окна не откроются, прогоны без окна (run.py run) работают"
 elif grep -qi llvmpipe <<<"$r"; then
-  warn "программный рендеринг (llvmpipe): проверьте GALLIUM_DRIVER и тома /usr/lib/wsl в compose.yaml"
+  warn "программный рендеринг (llvmpipe): на машине без NVIDIA это нормально; с NVIDIA перезапустите scripts/setup_docker.sh на хосте"
 else
   ok "${r#*: }"
 fi

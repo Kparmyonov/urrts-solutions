@@ -1,39 +1,31 @@
+# Базовый файл: то, что одинаково на ЛЮБОЙ машине.
+# Особенности конкретной машины (WSLg, видеокарта NVIDIA, родной Linux) лежат
+# в соседних compose.*.yaml. Какие из них подключать — решает docker/.env,
+# который создаёт scripts/setup_docker.sh (один раз на каждой машине).
+# Поэтому запуск везде одинаковый, без флагов -f:
+#   docker compose build
+#   docker compose run --rm urrts
 services:
   urrts:
     image: urrts:dev
     build:
       context: .
       args:
-        UID: ${UID:-1000}
-        GID: ${GID:-1000}
+        # HOST_UID/HOST_GID, а не UID/GID: в bash переменная UID только для чтения,
+        # её нельзя задать в командной строке. Значения пишет setup_docker.sh в .env.
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
     stdin_open: true
     tty: true
     working_dir: /home/ubuntu/ws
 
     volumes:
-      - ..:/home/ubuntu/ws
-      - /tmp/.X11-unix:/tmp/.X11-unix
-      - /mnt/wslg:/mnt/wslg
-      - /usr/lib/wsl:/usr/lib/wsl:ro
+      - ..:/home/ubuntu/ws                      # репозиторий внутри контейнера
       - webots-cache:/home/ubuntu/.cache
       - webots-config:/home/ubuntu/.config
 
     environment:
-      - DISPLAY=:0
-      - WAYLAND_DISPLAY=wayland-0
-      - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
-      - LD_LIBRARY_PATH=/usr/lib/wsl/lib
-      - GALLIUM_DRIVER=d3d12
-      - MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
       - XCURSOR_SIZE=24
-
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
 
 volumes:
   webots-cache:

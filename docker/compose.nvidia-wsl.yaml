@@ -1,0 +1,18 @@
+# Добавка для WSL2 + NVIDIA: аппаратное ускорение через d3d12.
+# Подключается только если на хосте работает nvidia-smi (это проверяет setup_docker.sh).
+# Требует compose.wslg.yaml раньше в COMPOSE_FILE.
+services:
+  urrts:
+    volumes:
+      - /usr/lib/wsl:/usr/lib/wsl:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/lib/wsl/lib
+      - GALLIUM_DRIVER=d3d12
+      - MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
