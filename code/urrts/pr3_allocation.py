@@ -40,7 +40,16 @@ def greedy_assignment(C):
     робота, затем меньший номер задачи.
     Возвращает словарь {робот: задача} и суммарную стоимость."""
     # >>> STUDENT ПР3-шаг1: число пар = min(число роботов, число задач).
-    raise NotImplementedError("ПР3-шаг1: greedy_assignment")
+    C = np.asarray(C, dtype=float)
+    work = C.copy()
+    result, total = {}, 0.0
+    for _ in range(min(C.shape)):
+        i, j = np.unravel_index(np.argmin(work), work.shape)
+        result[int(i)] = int(j)
+        total += C[i, j]
+        work[i, :] = np.inf    # робот занят
+        work[:, j] = np.inf    # задача занята
+    return result, total
     # <<< STUDENT
 
 
@@ -59,7 +68,16 @@ def best_insertion(start, route, tasks, j):
     Возвращает (позиция, прирост): новый маршрут = route[:pos] + [j] + route[pos:].
     При равенстве — меньшая позиция."""
     # >>> STUDENT ПР3-шаг2: перебор позиций 0 … len(route).
-    raise NotImplementedError("ПР3-шаг2: best_insertion")
+    best_pos = 0
+    best_len = np.inf
+    route_len = route_length(start, route, tasks)
+    for pos in range(len(route)+1):
+        new_route = route[:pos] + [j] + route[pos:]
+        new_route_len = route_length(start, new_route, tasks)
+        if new_route_len < best_len:
+            best_pos = pos
+            best_len = new_route_len
+    return best_pos, best_len - route_len
     # <<< STUDENT
 
 
@@ -72,7 +90,23 @@ def ssi_auction(robots, tasks):
     задача вставляется в маршрут победителя. Раундов столько, сколько задач.
     Возвращает (список маршрутов по роботам, число раундов, число ставок)."""
     # >>> STUDENT ПР3-шаг2: ставки считаются по маршрутам, текущим на начало раунда.
-    raise NotImplementedError("ПР3-шаг2: ssi_auction")
+    n_r, n_t = len(robots), len(tasks)
+    routes = [[] for _ in range(n_r)]
+    free = list(range(n_t))
+    bids = 0
+    for _ in range(n_t):
+        best = None                       # (ставка, робот, задача, позиция)
+        for i in range(n_r):
+            for j in free:
+                pos, inc = best_insertion(robots[i], routes[i], tasks, j)
+                bids += 1
+                key = (inc, i, j)
+                if best is None or key < best[:3]:
+                    best = (inc, i, j, pos)
+        inc, i, j, pos = best
+        routes[i].insert(pos, j)
+        free.remove(j)
+    return routes, n_t, bids
     # <<< STUDENT
 
 
@@ -122,7 +156,27 @@ def cbba_build_bundle(agent, tasks, rewards, speed=1.0, lam=0.95):
     в маршрут на лучшую позицию, добавить в конец пакета, y_j = c_j, z_j = свой номер.
     Остановиться, если допустимых ставок нет. Меняет agent на месте."""
     # >>> STUDENT ПР3-шаг3: сравнение c_j > y_j — строгое, с допуском 1e-12.
-    raise NotImplementedError("ПР3-шаг3: cbba_build_bundle")
+    while len(agent.bundle) < agent.capacity:
+        base = path_score(agent.start, agent.path, tasks, rewards, speed, lam)
+        best_j, best_c, best_pos = None, -np.inf, None
+        for j in range(len(tasks)):
+            if j in agent.path:
+                continue
+            # лучшая вставка j в path
+            c_j, pos_j = -np.inf, None
+            for pos in range(len(agent.path) + 1):
+                cand = agent.path[:pos] + [j] + agent.path[pos:]
+                c = path_score(agent.start, cand, tasks, rewards, speed, lam) - base
+                if c > c_j:
+                    c_j, pos_j = c, pos
+            if c_j > agent.y[j] + 1e-12 and c_j > best_c:   # допустима и лучшая
+                best_j, best_c, best_pos = j, c_j, pos_j
+        if best_j is None:
+            break
+        agent.path.insert(best_pos, best_j)
+        agent.bundle.append(best_j)
+        agent.y[best_j] = best_c
+        agent.z[best_j] = agent.idx
     # <<< STUDENT
 
 
@@ -138,7 +192,43 @@ def cbba_consensus(agents, A):
     сбросить y_ij = 0, z_ij = −1 (их ставки были рассчитаны от уже неверного маршрута).
     Возвращает True, если хоть что-то изменилось."""
     # >>> STUDENT ПР3-шаг4: сначала снимите копии y и z всех агентов, потом обновляйте.
-    raise NotImplementedError("ПР3-шаг4: cbba_consensus")
+    n = len(agents)
+    A = np.asarray(A)
+    ys = [ag.y.copy() for ag in agents]
+    zs = [ag.z.copy() for ag in agents]
+    changed = False
+
+    for i, ag in enumerate(agents):
+        old = (ag.y.copy(), ag.z.copy(), list(ag.bundle))
+        group = [i] + [k for k in range(n) if A[i, k] > 0 and k != i]
+
+        for j in range(len(ag.y)):
+            best_y, best_z = ag.y[j], ag.z[j]
+            for k in group:
+                # сравните (ys[k][j], zs[k][j]) с текущим лучшим:
+                # больше y; при равенстве y — меньше z, но z == -1 хуже любого
+                if ys[k][j] > best_y:
+                    best_y = ys[k][j]
+                    best_z = zs[k][j]
+                elif ys[k][j] == best_y and zs[k][j] != -1 and (best_z == -1 or zs[k][j] < best_z):
+                    best_y = ys[k][j]
+                    best_z = zs[k][j]
+
+            ag.y[j], ag.z[j] = best_y, best_z
+
+        for pos, j in enumerate(ag.bundle):
+            if ag.z[j] != ag.idx:
+                released = ag.bundle[pos:]
+                ag.bundle = ag.bundle[:pos]
+                ag.path = [t for t in ag.path if t not in released]
+                for t in released:
+                    if ag.z[t] == ag.idx:       # считал своей — сбросить
+                        ag.y[t], ag.z[t] = 0.0, -1
+                break
+
+        if not (np.array_equal(old[0], ag.y) and np.array_equal(old[1], ag.z) and old[2] == ag.bundle):
+            changed = True
+    return changed
     # <<< STUDENT
 
 
