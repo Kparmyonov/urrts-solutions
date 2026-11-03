@@ -56,5 +56,101 @@ class Executor:
         # >>> nav_failed на пути к приёмке — повтор goto до max_retries раз, затем release и IDLE;
         # >>> nav_failed на пути к отгрузке — повтор без ограничения (груз уже на борту);
         # >>> order в TO_HOME прерывает возврат (cancel) и начинает заказ.
-        raise NotImplementedError("ДЗ-э2-шаг3: Executor.step")
+
+        if self.state == "FAILED":
+            if name == "reset":
+                self.retries = 0
+                if self.order is not None:
+                    self.state = "TO_DROP"
+                    return [("goto", self.drop)]
+                else:
+                    self.state = "IDLE"
+                    return []
+            return []
+
+        if name == "stop":
+            cmds = [("cancel", None)]
+            if self.state == "TO_PICKUP" or self.state == "LOADING":
+                oid = self.order
+                cmds = [("cancel", None), ("release", oid)]
+                self.order = None
+            self.state = "FAILED"
+            return cmds
+
+        if self.state == "IDLE":
+            if name == "order":
+                self.order = data
+                self.retries = 0
+                self.at_home = False
+                self.state = "TO_PICKUP"
+                return [("goto", self.pickup)]
+            elif name == "no_orders":
+                if self.at_home:
+                    return []
+                else:
+                    self.state = "TO_HOME"
+                    return [("goto", self.home)]
+            return []
+
+        elif self.state == "TO_HOME":
+            if name == "order":
+                self.order = data
+                self.retries = 0
+                self.at_home = False
+                self.state = "TO_PICKUP"
+                return [("cancel", None), ("goto", self.pickup)]
+            elif name == "arrived":
+                self.at_home = True
+                self.state = "IDLE"
+                return []
+            elif name == "nav_failed":
+                return [("goto", self.home)]
+            return []
+
+        elif self.state == "TO_PICKUP":
+            if name == "arrived":
+                self.retries = 0
+                self.state = "LOADING"
+                return [("handle", "pick")]
+            elif name == "nav_failed":
+                if self.retries < self.max_retries:
+                    self.retries += 1
+                    return [("goto", self.pickup)]
+                else:
+                    oid = self.order
+                    self.order = None
+                    self.state = "IDLE"
+                    return [("release", oid)]
+            return []
+
+        elif self.state == "LOADING":
+            if name == "handled":
+                self.state = "TO_DROP"
+                return [("goto", self.drop)]
+            elif name == "handle_failed":
+                oid = self.order
+                self.order = None
+                self.state = "IDLE"
+                return [("release", oid)]
+            return []
+
+        elif self.state == "TO_DROP":
+            if name == "arrived":
+                self.state = "UNLOADING"
+                return [("handle", "drop")]
+            elif name == "nav_failed":
+                return [("goto", self.drop)]
+            return []
+
+        elif self.state == "UNLOADING":
+            if name == "handled":
+                oid = self.order
+                self.order = None
+                self.state = "IDLE"
+                return [("delivered", oid)]
+            elif name == "handle_failed":
+                return [("handle", "drop")]
+            return []
+
+        return []
         # <<< STUDENT
