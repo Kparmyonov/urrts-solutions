@@ -1,0 +1,10 @@
+{
+  "name": "pr1_formation",
+  "n": 6,
+  "duration": 60.0,
+  "min_distance": 0.06368302320430955,
+  "close_approaches": 4,
+  "arrival_time": null,
+  "formation_error_final": 0.014109718450246361,
+  "formation_time_2cm": 48.672000000000004
+}

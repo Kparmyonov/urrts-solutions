@@ -23,8 +23,8 @@ Floor {
   tileSize 0.25 0.25
 }
 DEF R0 E-puck {
-  translation 0.4289 -0.5597 0
-  rotation 0 0 1 0.7250
+  translation 0.1501 0.4767 0
+  rotation 0 0 1 -1.5402
   name "e-puck 0"
   controller "urrts_epuck"
   controllerArgs [ "id=0" "mode=formation" "n=6" "shape=hexagon" "size=0.2" "radio=0.7" "vmax=0.1" "stale=0.5" ]
@@ -37,8 +37,8 @@ DEF R0 E-puck {
   ]
 }
 DEF R1 E-puck {
-  translation 0.2756 -0.3892 0
-  rotation 0 0 1 -0.7309
+  translation 0.3308 -0.3298 0
+  rotation 0 0 1 -0.3451
   name "e-puck 1"
   controller "urrts_epuck"
   controllerArgs [ "id=1" "mode=formation" "n=6" "shape=hexagon" "size=0.2" "radio=0.7" "vmax=0.1" "stale=0.5" ]
@@ -51,8 +51,8 @@ DEF R1 E-puck {
   ]
 }
 DEF R2 E-puck {
-  translation 0.4358 0.0498 0
-  rotation 0 0 1 3.1241
+  translation -0.2398 0.4483 0
+  rotation 0 0 1 0.0286
   name "e-puck 2"
   controller "urrts_epuck"
   controllerArgs [ "id=2" "mode=formation" "n=6" "shape=hexagon" "size=0.2" "radio=0.7" "vmax=0.1" "stale=0.5" ]
@@ -65,8 +65,8 @@ DEF R2 E-puck {
   ]
 }
 DEF R3 E-puck {
-  translation -0.2403 -0.0928 0
-  rotation 0 0 1 3.0212
+  translation -0.5937 0.3855 0
+  rotation 0 0 1 0.3361
   name "e-puck 3"
   controller "urrts_epuck"
   controllerArgs [ "id=3" "mode=formation" "n=6" "shape=hexagon" "size=0.2" "radio=0.7" "vmax=0.1" "stale=0.5" ]
@@ -79,8 +79,8 @@ DEF R3 E-puck {
   ]
 }
 DEF R4 E-puck {
-  translation -0.5660 -0.4509 0
-  rotation 0 0 1 1.1658
+  translation 0.3565 -0.0385 0
+  rotation 0 0 1 3.1133
   name "e-puck 4"
   controller "urrts_epuck"
   controllerArgs [ "id=4" "mode=formation" "n=6" "shape=hexagon" "size=0.2" "radio=0.7" "vmax=0.1" "stale=0.5" ]
@@ -93,8 +93,8 @@ DEF R4 E-puck {
   ]
 }
 DEF R5 E-puck {
-  translation 0.2047 0.1766 0
-  rotation 0 0 1 0.9454
+  translation -0.2364 -0.2659 0
+  rotation 0 0 1 1.8388
   name "e-puck 5"
   controller "urrts_epuck"
   controllerArgs [ "id=5" "mode=formation" "n=6" "shape=hexagon" "size=0.2" "radio=0.7" "vmax=0.1" "stale=0.5" ]
