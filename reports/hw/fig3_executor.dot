@@ -1,0 +1,35 @@
+digraph Executor {
+    rankdir=TB;
+    node [shape=box, style=rounded, fontname="Arial"];
+    edge [fontname="Arial", fontsize=10];
+
+    start [shape=point];
+    start -> IDLE;
+
+    IDLE -> TO_PICKUP [label="order"];
+    TO_PICKUP -> LOADING [label="arrived"];
+    LOADING -> TO_DROP [label="handled"];
+    TO_DROP -> UNLOADING [label="arrived"];
+    UNLOADING -> IDLE [label="handled"];
+
+    IDLE -> TO_HOME [label="no_orders"];
+    TO_HOME -> IDLE [label="arrived"];
+    TO_HOME -> TO_PICKUP [label="order"];
+
+    TO_PICKUP -> TO_PICKUP [label="nav_failed: retry"];
+    TO_PICKUP -> IDLE [label="nav_failed: release"];
+    LOADING -> IDLE [label="handle_failed"];
+    TO_DROP -> TO_DROP [label="nav_failed"];
+    UNLOADING -> UNLOADING [label="handle_failed"];
+    TO_HOME -> TO_HOME [label="nav_failed"];
+
+    IDLE -> FAILED [label="stop", style=dashed];
+    TO_PICKUP -> FAILED [label="stop", style=dashed];
+    LOADING -> FAILED [label="stop", style=dashed];
+    TO_DROP -> FAILED [label="stop", style=dashed];
+    UNLOADING -> FAILED [label="stop", style=dashed];
+    TO_HOME -> FAILED [label="stop", style=dashed];
+
+    FAILED -> IDLE [label="reset: без груза"];
+    FAILED -> TO_DROP [label="reset: с грузом"];
+}

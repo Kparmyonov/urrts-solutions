@@ -186,7 +186,28 @@ class CbbaAgent:
         Робот, от которого не было ни одного сообщения, не считается потерянным до
         истечения lost_after от первого вызова. Возвращает список освобождённых заказов."""
         # >>> STUDENT ДЗ-э4-шаг1: храните момент первого вызова; себя не забывайте никогда.
-        return []
+        if not hasattr(self, "_first_forget_time"):
+            self._first_forget_time = now
+
+        released = []
+
+        for oid in self.orders:
+            winner = self.z[oid]
+
+            if not winner or winner == self.name:
+                continue
+
+            if oid in self.committed or oid in self.done:
+                continue
+
+            last = self.last_heard.get(winner, self._first_forget_time)
+
+            if now - last > lost_after:
+                self.y[oid] = 0.0
+                self.z[oid] = ""
+                released.append(oid)
+
+        return released
         # <<< STUDENT
 
     # --- обмен ------------------------------------------------------------

@@ -1,0 +1,4 @@
+seed,orders_created,orders_delivered,throughput_per_min,lead_time_mean,lead_time_max,wait_commit_mean,duplicates,releases,path_conflicts
+7,34,32,3.203,117.6,329.67,54.54,1,0,65
+8,35,32,3.203,82.09,178.2,23.45,2,0,74
+9,37,34,3.403,87.86,251.15,25.66,1,0,108
