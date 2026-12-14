@@ -83,7 +83,24 @@ class Traffic:
         # >>> STUDENT ДЗ-э3-шаг1: ключ приоритета — кортеж (want_since, имя робота);
         # >>> своя заявка должна быть именно на эту клетку (self.want == cell);
         # >>> подтверждение соседа — его st["stamp"] > self.want_since + self.settle.
-        raise NotImplementedError("ДЗ-э3-шаг1: may_enter")
+        if self.want != cell or self.want_since is None:
+            return False
+
+        if now - self.want_since < self.settle:
+            return False
+
+        for name, st in neighbours.items():
+            if any(tuple(h) == cell for h in st["holds"]):
+                return False
+
+            if st["stamp"] <= self.want_since + self.settle:
+                return False
+
+            if st["want"] is not None and tuple(st["want"]) == cell:
+                if (st["want_since"], name) < (self.want_since, self.name):
+                    return False
+
+        return True
         # <<< STUDENT
 
     def step(self, neighbours, now):
@@ -123,5 +140,37 @@ class Traffic:
         Возвращает True, если маршрут изменился."""
         # >>> STUDENT ДЗ-э3-шаг2: временно пометьте занятые соседями клетки (кроме цели) как стеллажи
         # >>> в self.wh.grid, найдите путь self.wh.path и обязательно верните сетку (try/finally).
-        raise NotImplementedError("ДЗ-э3-шаг2: replan_around")
+        start = self.reserved[-1] if self.reserved else self.cell
+        blocked = set()
+
+        for st in fresh.values():
+            for h in st["holds"]:
+                cell = tuple(h)
+
+                if cell not in (start, self.cell, self.goal):
+                    blocked.add(cell)
+
+        saved = {}
+
+        try:
+            for r, c in blocked:
+                saved[(r, c)] = self.wh.grid[r][c]
+                self.wh.grid[r][c] = True
+
+            path = self.wh.path(start, self.goal)
+
+        finally:
+            for (r, c), value in saved.items():
+                self.wh.grid[r][c] = value
+
+        if path is None or path[1:] == self.route:
+            self.want_since = now
+            return False
+
+        self.route = path[1:]
+        self.want = None
+        self.want_since = None
+        self.replans += 1
+
+        return True
         # <<< STUDENT

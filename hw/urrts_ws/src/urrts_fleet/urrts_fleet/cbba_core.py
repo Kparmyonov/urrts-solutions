@@ -95,7 +95,30 @@ class CbbaAgent:
         y[o] = выгода, z[o] = self.name. Возвращает список добавленных заказов."""
         # >>> STUDENT ДЗ-э2-шаг1: как cbba_build_bundle в ПР3, но заказы — по id из self.orders,
         # >>> а закреплённые (self.committed) и доставленные (self.done) не рассматриваются.
-        raise NotImplementedError("ДЗ-э2-шаг1: build_bundle")
+        added = []
+        while len(self.bundle) < self.capacity:
+            base = self.path_score(self.path)
+            best = None                                   # (выгода, id, позиция)
+            for oid in sorted(self.orders):
+                if oid in self.path or oid in self.committed or oid in self.done:
+                    continue
+                gain, pos = -math.inf, None
+                for p in range(len(self.path) + 1):
+                    cand = self.path[:p] + [oid] + self.path[p:]
+                    c = self.path_score(cand) - base
+                    if c > gain:
+                        gain, pos = c, p
+                if gain > self.y[oid] + EPS and (best is None or gain > best[0]):
+                    best = (gain, oid, pos)
+            if best is None:
+                break
+            gain, oid, pos = best
+            self.path.insert(pos, oid)
+            self.bundle.append(oid)
+            self.y[oid] = gain
+            self.z[oid] = self.name
+            added.append(oid)
+        return added
         # <<< STUDENT
 
     # --- фаза 2: консенсус ------------------------------------------------
@@ -123,7 +146,37 @@ class CbbaAgent:
         Возвращает True, если что-либо изменилось."""
         # >>> STUDENT ДЗ-э2-шаг2: как cbba_consensus в ПР3, но по словарям и только со свежими соседями.
         # >>> Не забудьте обновить self.last_heard[робот] = stamp для свежих состояний.
-        raise NotImplementedError("ДЗ-э2-шаг2: consensus")
+        fresh = {}
+        for name, st in neighbour_states.items():
+            if now - st["stamp"] <= stale_after:
+                fresh[name] = st
+                self.last_heard[name] = st["stamp"]
+
+        old = (dict(self.y), dict(self.z), list(self.bundle), set(self.committed))
+
+        for st in fresh.values():
+            for oid in st.get("committed", []):
+                if oid not in self.committed:
+                    self.remove_order(oid)
+
+        my_y, my_z = dict(self.y), dict(self.z)
+        for oid in list(self.orders):
+            best_y, best_z = my_y[oid], my_z[oid]
+            for st in fresh.values():
+                yk = st["y"].get(oid, 0.0)
+                zk = st["z"].get(oid, "")
+                if yk > best_y:
+                    best_y, best_z = yk, zk
+                elif yk == best_y and zk != "" and (best_z == "" or zk < best_z):
+                    best_y, best_z = yk, zk
+            self.y[oid], self.z[oid] = best_y, best_z
+
+        for k, oid in enumerate(self.bundle):
+            if self.z[oid] != self.name:
+                self._release_from(k)
+                break
+
+        return (old != (dict(self.y), dict(self.z), list(self.bundle), set(self.committed)))
         # <<< STUDENT
 
     # --- этап 4: потерянные победители --------------------------------------
@@ -133,7 +186,28 @@ class CbbaAgent:
         Робот, от которого не было ни одного сообщения, не считается потерянным до
         истечения lost_after от первого вызова. Возвращает список освобождённых заказов."""
         # >>> STUDENT ДЗ-э4-шаг1: храните момент первого вызова; себя не забывайте никогда.
-        return []
+        if not hasattr(self, "_first_forget_time"):
+            self._first_forget_time = now
+
+        released = []
+
+        for oid in self.orders:
+            winner = self.z[oid]
+
+            if not winner or winner == self.name:
+                continue
+
+            if oid in self.committed or oid in self.done:
+                continue
+
+            last = self.last_heard.get(winner, self._first_forget_time)
+
+            if now - last > lost_after:
+                self.y[oid] = 0.0
+                self.z[oid] = ""
+                released.append(oid)
+
+        return released
         # <<< STUDENT
 
     # --- обмен ------------------------------------------------------------
