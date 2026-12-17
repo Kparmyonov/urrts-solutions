@@ -202,7 +202,7 @@ class CbbaAgent:
 
             last = self.last_heard.get(winner, self._first_forget_time)
 
-            if now - last > lost_after:
+            if now - last >= lost_after:
                 self.y[oid] = 0.0
                 self.z[oid] = ""
                 released.append(oid)
