@@ -1,0 +1,7 @@
+mode,seed,orders_created,orders_delivered,throughput_per_min,lead_time_mean,wait_commit_mean,duplicates,releases,path_conflicts,claims,yields
+base,7,7,7,0.701,105.78,43.94,15,0,30,0,0
+guard,7,7,6,0.601,93.54,33.22,0,0,2,21,14
+base,8,6,4,0.4,65.19,17.0,14,0,43,0,0
+guard,8,6,4,0.4,78.09,33.49,0,0,1,21,13
+base,9,9,6,0.601,85.59,22.95,17,0,132,0,0
+guard,9,9,7,0.701,95.16,35.76,0,0,1,26,17
