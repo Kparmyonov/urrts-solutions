@@ -26,8 +26,8 @@ class CbbaNode(Node):
         self.wh = Warehouse.from_file(self.get_parameter("config").value)
         self.name = self.get_parameter("robot").value
         cc, rc = self.wh.cfg["cbba"], self.wh.cfg["robots"]
-        self.agent = CbbaAgent(self.name, self.wh, capacity=int(cc["capacity"]), discount=float(cc["discount"]),
-                               speed=float(rc["speed"]), handle_time=float(rc["handle_time"]))
+        self.agent = CbbaAgent(self.name, self.wh, capacity=self.wh.bundle_capacity(self.name), discount=float(cc["discount"]),
+                               speed=self.wh.robot_speed(self.name), handle_time=float(rc["handle_time"]))
         self.stale_after = float(cc["stale_after"])
         self.commit_after = float(cc["commit_after"])
         self.lost_after = float(cc["lost_after"])

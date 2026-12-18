@@ -32,7 +32,7 @@ class ExecutorNode(Node):
         self.name = self.get_parameter("robot").value
         rc = self.wh.cfg["robots"]
         self.home = rc["homes"][rc["names"].index(self.name)]
-        self.speed, self.handle_time = float(rc["speed"]), float(rc["handle_time"])
+        self.speed, self.handle_time = self.wh.robot_speed(self.name), float(rc["handle_time"])
         self.fsm = Executor(self.home)
         self.station = self.home          # последняя достигнутая станция
         self.target = None
