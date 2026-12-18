@@ -1,0 +1,10 @@
+mode,seed,orders_created,orders_delivered,throughput_per_min,lead_time_mean,wait_commit_mean,duplicates,releases,path_conflicts,r1_assigned,r1_delivered,r2_assigned,r2_delivered,r3_assigned,r3_delivered,r4_assigned,r4_delivered
+uniform,7,34,21,2.102,200.23,91.33,0,0,2,6,5,7,6,6,5,6,5
+uniform,8,35,18,1.802,160.79,89.0,0,0,1,5,4,6,5,6,5,5,5
+uniform,9,37,22,2.202,166.24,103.93,0,0,1,7,6,7,6,6,5,6,5
+fast12,7,34,25,2.502,185.38,90.95,0,0,2,8,7,7,6,7,6,7,6
+fast12,8,35,24,2.402,146.71,58.42,0,0,2,8,7,8,7,6,5,6,5
+fast12,9,37,24,2.402,161.46,96.31,0,0,0,8,7,8,7,6,5,6,5
+fast34,7,34,24,2.402,177.21,87.31,0,0,2,7,6,6,5,7,6,8,7
+fast34,8,35,24,2.402,156.99,66.32,0,0,1,7,6,6,5,8,7,7,6
+fast34,9,37,25,2.505,158.53,84.2,0,0,0,7,6,7,6,8,7,7,6

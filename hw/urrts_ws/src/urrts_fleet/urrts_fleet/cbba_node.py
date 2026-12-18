@@ -15,6 +15,7 @@ from std_msgs.msg import String
 from urrts_interfaces.msg import OrderArray, RadioPacket
 from urrts_sim.warehouse import Warehouse
 
+from .claims import Claims
 from .cbba_core import CbbaAgent, Order
 
 
@@ -26,8 +27,10 @@ class CbbaNode(Node):
         self.wh = Warehouse.from_file(self.get_parameter("config").value)
         self.name = self.get_parameter("robot").value
         cc, rc = self.wh.cfg["cbba"], self.wh.cfg["robots"]
-        self.agent = CbbaAgent(self.name, self.wh, capacity=int(cc["capacity"]), discount=float(cc["discount"]),
-                               speed=float(rc["speed"]), handle_time=float(rc["handle_time"]))
+        self.agent = CbbaAgent(self.name, self.wh, capacity=self.wh.bundle_capacity(self.name), discount=float(cc["discount"]),
+                               speed=self.wh.robot_speed(self.name), handle_time=float(rc["handle_time"]))
+        self.claims = Claims(self.name, rc["names"]) if cc.get("claim_guard", False) else None
+        self.candidate = None
         self.stale_after = float(cc["stale_after"])
         self.commit_after = float(cc["commit_after"])
         self.lost_after = float(cc["lost_after"])
@@ -51,9 +54,15 @@ class CbbaNode(Node):
 
     def on_orders(self, msg):
         for oid in msg.done:
+            if self.claims:
+                self.claims.close(oid)
+                if self.candidate and self.candidate.id == oid:
+                    self.candidate = None
             if oid in self.agent.orders or oid in self.agent.bundle:
                 self.agent.remove_order(oid, done=True)
         for o in msg.open:
+            if self.claims and (o.id in self.claims.best or o.id in self.claims.closed):
+                continue
             self.agent.add_order(Order(o.id, o.pickup, o.drop, o.reward))
 
     def on_radio(self, pkt):
@@ -61,6 +70,23 @@ class CbbaNode(Node):
             return
         st = json.loads(pkt.payload)
         self.neigh[pkt.sender] = st
+        if self.claims:
+            for oid, winner in self.claims.receive(st.get("claims", {})):
+                if self.candidate and self.candidate.id == oid:
+                    self.candidate = None
+                    self.get_logger().info(f"STAR1_YIELD {oid} {self.name} -> {winner}")
+            for oid in self.claims.best:
+                self.withdraw(oid)
+
+    def withdraw(self, oid):
+        # Remove the provisional order and release dependent bids.
+        # Do not publish released: that would create a new copy of the order.
+        ag = self.agent
+        if oid in ag.bundle:
+            ag._release_from(ag.bundle.index(oid))
+        ag.orders.pop(oid, None)
+        ag.y.pop(oid, None)
+        ag.z.pop(oid, None)
 
     def on_executor(self, msg):
         self.exec_state = json.loads(msg.data)
@@ -84,8 +110,19 @@ class CbbaNode(Node):
         ag.consensus(self.neigh, now, self.stale_after)
         ag.forget_silent_winners(now, self.lost_after)
         ag.build_bundle()
-        self.maybe_commit(now, busy)
+        if self.claims:
+            for oid in ag.committed - self.claims.closed:
+                self.claims.close(oid)
+            if self.candidate and self.candidate.id in self.claims.closed:
+                self.candidate = None
+        if self.candidate:
+            if not busy and self.claims.ready(self.candidate.id):
+                self.finalize(self.candidate, now)
+        else:
+            self.maybe_commit(now, busy)
         st = ag.export_state(now)
+        if self.claims:
+            st["claims"] = self.claims.packet()
         if rclpy.ok():
             self.radio.publish(RadioPacket(sender=self.name, topic="cbba", payload=json.dumps(st)))
 
@@ -111,8 +148,21 @@ class CbbaNode(Node):
             if now - st["stamp"] <= self.stale_after and st["stamp"] <= self.head_since[1]:
                 return            # сосед ещё не мог узнать о нашем выигрыше
         o = ag.orders[head]
-        ag.remove_order(head)
-        self.pending = head
+        if self.claims:
+            if self.claims.propose(head, now):
+                self.candidate = o
+                self.withdraw(head)
+                self.head_since = (None, now)
+                self.get_logger().info(f"STAR1_CLAIM {head} {self.name}")
+            return
+        self.finalize(o, now)
+
+    def finalize(self, o, now):
+        if self.claims:
+            self.claims.close(o.id)
+            self.candidate = None
+        self.agent.remove_order(o.id)
+        self.pending = o.id
         self.head_since = (None, now)
         self.assign_pub.publish(String(data=json.dumps({"id": o.id, "pickup": o.pickup, "drop": o.drop})))
         self.events.publish(String(data=json.dumps({"robot": self.name, "event": "committed", "order": o.id})))

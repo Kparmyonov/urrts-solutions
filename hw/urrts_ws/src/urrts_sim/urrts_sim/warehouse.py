@@ -24,6 +24,20 @@ class Warehouse:
                 raise ValueError("станция %s стоит на стеллаже" % name)
         self._dist_cache = {}
 
+    def robot_speed(self, name):
+        robots = self.cfg["robots"]
+        value = float(robots.get("speed_by_robot", {}).get(name, robots["speed"]))
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{name}: speed must be positive")
+        return value
+
+    def bundle_capacity(self, name):
+        cbba = self.cfg["cbba"]
+        value = cbba.get("capacity_by_robot", {}).get(name, cbba["capacity"])
+        if type(value) is not int or value < 1:
+            raise ValueError(f"{name}: capacity must be a positive integer")
+        return value
+
     @classmethod
     def from_file(cls, path):
         with open(path, encoding="utf-8") as fh:

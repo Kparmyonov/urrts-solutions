@@ -121,7 +121,7 @@ class Sim2D(Node):
         self.t = 0.0
         self.robots = {}
         for name, home in zip(rc["names"], rc["homes"]):
-            self.robots[name] = SimRobot(name, self.wh.stations[home], self.wh, float(rc["speed"]))
+            self.robots[name] = SimRobot(name, self.wh.stations[home], self.wh, self.wh.robot_speed(name))
         self.cb = ReentrantCallbackGroup()
         self.clock_pub = self.create_publisher(Clock, "/clock", 10)
         self.conf_pub = self.create_publisher(Int32, "/sim/conflicts", 10)
