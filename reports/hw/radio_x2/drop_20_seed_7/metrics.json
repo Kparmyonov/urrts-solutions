@@ -1,0 +1,13 @@
+{
+  "time": 599.45,
+  "orders_created": 34,
+  "orders_open": 28,
+  "orders_delivered": 2,
+  "throughput_per_min": 0.2,
+  "lead_time_mean": 68.78,
+  "lead_time_max": 79.6,
+  "wait_commit_mean": 9.53,
+  "duplicates": 0,
+  "releases": 0,
+  "path_conflicts": 0
+}
