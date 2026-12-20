@@ -1,0 +1,1 @@
+["ros2", "launch", "urrts_bringup", "fleet_sim.launch.py", "traffic:=true", "time_scale:=1.0", "config:=/home/ubuntu/ws/hw/final_configs/warehouse.yaml", "seed:=7", "log_dir:=/results/double_7", "duration:=100"]

@@ -2,7 +2,7 @@
 # Запуск с рабочего стола Ubuntu. Каждый вызов создаёт отдельный журнал.
 set -e
 cd "$(dirname "$0")/../docker"
-cfg=${NVIDIA_COMPOSE:-$HOME/urrts-solutions/docker/compose.nvidia-linux.yaml}
+cfg=${NVIDIA_COMPOSE:-compose.nvidia-linux.yaml}
 test -r "$cfg"
 test "$(df -Pk . | awk 'END {print $4}')" -gt 1048576
 export URRTS_XAUTH=$(mktemp)

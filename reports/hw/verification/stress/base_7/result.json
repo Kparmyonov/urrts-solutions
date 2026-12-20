@@ -1,0 +1,17 @@
+{
+  "time": 599.45,
+  "orders_created": 7,
+  "orders_open": 0,
+  "orders_delivered": 6,
+  "throughput_per_min": 0.601,
+  "lead_time_mean": 103.15,
+  "lead_time_max": 205.91,
+  "wait_commit_mean": 51.67,
+  "prevented": 0,
+  "resolved": 0,
+  "duplicates": 21,
+  "releases": 0,
+  "path_conflicts": 70,
+  "seed": 7,
+  "faults": ""
+}

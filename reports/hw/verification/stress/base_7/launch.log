@@ -1,0 +1,142 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-20-19-31-54-761404-2cce22ed4358-36
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sim2d-1]: process started with pid [76]
+[INFO] [order_source-2]: process started with pid [82]
+[INFO] [cbba-3]: process started with pid [86]
+[INFO] [executor-4]: process started with pid [91]
+[INFO] [traffic-5]: process started with pid [93]
+[INFO] [cbba-6]: process started with pid [96]
+[INFO] [executor-7]: process started with pid [98]
+[INFO] [traffic-8]: process started with pid [103]
+[INFO] [cbba-9]: process started with pid [111]
+[INFO] [executor-10]: process started with pid [114]
+[INFO] [traffic-11]: process started with pid [120]
+[INFO] [cbba-12]: process started with pid [124]
+[INFO] [executor-13]: process started with pid [128]
+[INFO] [traffic-14]: process started with pid [135]
+[INFO] [run_check-15]: process started with pid [138]
+[run_check-15] [INFO] [1797795121.248230968] [run_check]: прогон 600 с модельного времени, отказов: 0
+[sim2d-1] [INFO] [1797795121.332689838] [sim2d]: склад 10x16, роботов 4, ускорение 4.0
+[order_source-2] [WARN] [1797795122.074610570] [order_source]: заказ o001 закреплён дважды: ['r2'] и r4
+[order_source-2] [WARN] [1797795122.141731502] [order_source]: заказ o001 закреплён дважды: ['r2', 'r4'] и r3
+[order_source-2] [WARN] [1797795124.160805436] [order_source]: заказ o001 закреплён дважды: ['r2', 'r3', 'r4'] и r1
+[order_source-2] [WARN] [1797795138.084538928] [order_source]: заказ o002 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795140.970879454] [order_source]: заказ o002 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795141.585668712] [order_source]: заказ o002 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[order_source-2] [WARN] [1797795177.717339784] [order_source]: заказ o003 закреплён дважды: ['r1'] и r3
+[order_source-2] [WARN] [1797795177.735088629] [order_source]: заказ o003 закреплён дважды: ['r1', 'r3'] и r4
+[order_source-2] [WARN] [1797795177.738345118] [order_source]: заказ o003 закреплён дважды: ['r1', 'r3', 'r4'] и r2
+[order_source-2] [WARN] [1797795199.398537013] [order_source]: заказ o004 закреплён дважды: ['r3'] и r1
+[order_source-2] [WARN] [1797795199.400279979] [order_source]: заказ o004 закреплён дважды: ['r1', 'r3'] и r4
+[order_source-2] [WARN] [1797795199.518749934] [order_source]: заказ o004 закреплён дважды: ['r1', 'r3', 'r4'] и r2
+[order_source-2] [WARN] [1797795216.714441973] [order_source]: заказ o005 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795219.442932305] [order_source]: заказ o005 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795221.014967538] [order_source]: заказ o005 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[order_source-2] [WARN] [1797795234.787563143] [order_source]: заказ o006 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795237.519811886] [order_source]: заказ o006 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795239.147398855] [order_source]: заказ o006 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[order_source-2] [WARN] [1797795255.013932393] [order_source]: заказ o007 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795258.151869489] [order_source]: заказ o007 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795259.262557737] [order_source]: заказ o007 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[run_check-15] [INFO] [1797795271.185024009] [run_check]: ИТОГ {"time": 599.45, "orders_created": 7, "orders_open": 0, "orders_delivered": 6, "throughput_per_min": 0.601, "lead_time_mean": 103.15, "lead_time_max": 205.91, "wait_commit_mean": 51.67, "prevented": 0, "resolved": 0, "duplicates": 21, "releases": 0, "path_conflicts": 70, "seed": 7, "faults": ""}
+[INFO] [run_check-15]: process has finished cleanly [pid 138]
+[INFO] [traffic-14]: sending signal 'SIGINT' to process[traffic-14]
+[INFO] [executor-13]: sending signal 'SIGINT' to process[executor-13]
+[INFO] [cbba-12]: sending signal 'SIGINT' to process[cbba-12]
+[INFO] [traffic-11]: sending signal 'SIGINT' to process[traffic-11]
+[INFO] [executor-10]: sending signal 'SIGINT' to process[executor-10]
+[INFO] [cbba-9]: sending signal 'SIGINT' to process[cbba-9]
+[INFO] [traffic-8]: sending signal 'SIGINT' to process[traffic-8]
+[INFO] [executor-7]: sending signal 'SIGINT' to process[executor-7]
+[INFO] [cbba-6]: sending signal 'SIGINT' to process[cbba-6]
+[INFO] [traffic-5]: sending signal 'SIGINT' to process[traffic-5]
+[INFO] [executor-4]: sending signal 'SIGINT' to process[executor-4]
+[INFO] [cbba-3]: sending signal 'SIGINT' to process[cbba-3]
+[INFO] [order_source-2]: sending signal 'SIGINT' to process[order_source-2]
+[INFO] [sim2d-1]: sending signal 'SIGINT' to process[sim2d-1]
+[traffic-5] Traceback (most recent call last):
+[traffic-5]   File "/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/traffic", line 33, in <module>
+[traffic-5]     sys.exit(load_entry_point('urrts-fleet', 'console_scripts', 'traffic')())
+[traffic-5]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[traffic-5]   File "/home/ubuntu/ws/hw/urrts_ws/build/urrts_fleet/urrts_fleet/traffic_node.py", line 168, in main
+[traffic-5]     ex.spin()
+[traffic-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 359, in spin
+[traffic-5]     self._spin_once_impl()
+[traffic-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 991, in _spin_once_impl
+[traffic-5]     handler, entity, node = self.wait_for_ready_callbacks(
+[traffic-5]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[traffic-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[traffic-5]     return next(self._cb_iter)
+[traffic-5]            ^^^^^^^^^^^^^^^^^^^
+[traffic-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[traffic-5]     wait_set = _rclpy.WaitSet(
+[traffic-5]                ^^^^^^^^^^^^^^^
+[traffic-5] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[traffic-8] Traceback (most recent call last):
+[traffic-8]   File "/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/traffic", line 33, in <module>
+[traffic-8]     sys.exit(load_entry_point('urrts-fleet', 'console_scripts', 'traffic')())
+[traffic-8]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[traffic-8]   File "/home/ubuntu/ws/hw/urrts_ws/build/urrts_fleet/urrts_fleet/traffic_node.py", line 168, in main
+[traffic-8]     ex.spin()
+[traffic-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 359, in spin
+[traffic-8]     self._spin_once_impl()
+[traffic-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 991, in _spin_once_impl
+[traffic-8]     handler, entity, node = self.wait_for_ready_callbacks(
+[traffic-8]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[traffic-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[traffic-8]     return next(self._cb_iter)
+[traffic-8]            ^^^^^^^^^^^^^^^^^^^
+[traffic-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[traffic-8]     wait_set = _rclpy.WaitSet(
+[traffic-8]                ^^^^^^^^^^^^^^^
+[traffic-8] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[traffic-14] Traceback (most recent call last):
+[traffic-14]   File "/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/traffic", line 33, in <module>
+[traffic-14]     sys.exit(load_entry_point('urrts-fleet', 'console_scripts', 'traffic')())
+[traffic-14]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[traffic-14]   File "/home/ubuntu/ws/hw/urrts_ws/build/urrts_fleet/urrts_fleet/traffic_node.py", line 168, in main
+[traffic-14]     ex.spin()
+[traffic-14]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 359, in spin
+[traffic-14]     self._spin_once_impl()
+[traffic-14]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 991, in _spin_once_impl
+[traffic-14]     handler, entity, node = self.wait_for_ready_callbacks(
+[traffic-14]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[traffic-14]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[traffic-14]     return next(self._cb_iter)
+[traffic-14]            ^^^^^^^^^^^^^^^^^^^
+[traffic-14]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[traffic-14]     wait_set = _rclpy.WaitSet(
+[traffic-14]                ^^^^^^^^^^^^^^^
+[traffic-14] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[sim2d-1] Traceback (most recent call last):
+[sim2d-1]   File "/home/ubuntu/ws/hw/urrts_ws/install/urrts_sim/lib/urrts_sim/sim2d", line 33, in <module>
+[sim2d-1]     sys.exit(load_entry_point('urrts-sim', 'console_scripts', 'sim2d')())
+[sim2d-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[sim2d-1]   File "/home/ubuntu/ws/hw/urrts_ws/build/urrts_sim/urrts_sim/sim2d_node.py", line 347, in main
+[sim2d-1]     ex.spin()
+[sim2d-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 359, in spin
+[sim2d-1]     self._spin_once_impl()
+[sim2d-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 991, in _spin_once_impl
+[sim2d-1]     handler, entity, node = self.wait_for_ready_callbacks(
+[sim2d-1]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[sim2d-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[sim2d-1]     return next(self._cb_iter)
+[sim2d-1]            ^^^^^^^^^^^^^^^^^^^
+[sim2d-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[sim2d-1]     wait_set = _rclpy.WaitSet(
+[sim2d-1]                ^^^^^^^^^^^^^^^
+[sim2d-1] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[INFO] [cbba-9]: process has finished cleanly [pid 111]
+[INFO] [cbba-6]: process has finished cleanly [pid 96]
+[INFO] [executor-7]: process has finished cleanly [pid 98]
+[ERROR] [traffic-8]: process has died [pid 103, exit code 1, cmd '/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/traffic --ros-args -r __node:=traffic -r __ns:=/r2 --params-file /tmp/launch_params_1z27m0wf --params-file /tmp/launch_params_elzqy5lo'].
+[INFO] [cbba-12]: process has finished cleanly [pid 124]
+[INFO] [executor-4]: process has finished cleanly [pid 91]
+[INFO] [executor-10]: process has finished cleanly [pid 114]
+[INFO] [order_source-2]: process has finished cleanly [pid 82]
+[INFO] [traffic-11]: process has finished cleanly [pid 120]
+[ERROR] [traffic-5]: process has died [pid 93, exit code 1, cmd '/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/traffic --ros-args -r __node:=traffic -r __ns:=/r1 --params-file /tmp/launch_params_gidvwcql --params-file /tmp/launch_params_u40by1qc'].
+[ERROR] [traffic-14]: process has died [pid 135, exit code 1, cmd '/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/traffic --ros-args -r __node:=traffic -r __ns:=/r4 --params-file /tmp/launch_params_hybz4hb7 --params-file /tmp/launch_params_oasc46cu'].
+[INFO] [executor-13]: process has finished cleanly [pid 128]
+[INFO] [cbba-3]: process has finished cleanly [pid 86]
+[ERROR] [sim2d-1]: process has died [pid 76, exit code 1, cmd '/home/ubuntu/ws/hw/urrts_ws/install/urrts_sim/lib/urrts_sim/sim2d --ros-args -r __node:=sim2d --params-file /tmp/launch_params_8e0dcpu5'].

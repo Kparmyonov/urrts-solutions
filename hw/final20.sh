@@ -13,7 +13,7 @@ if [[ $1 == build ]]; then
     cp -r hw scripts code "$lab/"
 fi
 test -d "$lab/hw"
-cfg=${NVIDIA_COMPOSE:-$HOME/urrts-solutions/docker/compose.nvidia-linux.yaml}
+cfg=${NVIDIA_COMPOSE:-docker/compose.nvidia-linux.yaml}
 export URRTS_XAUTH=$(mktemp)
 trap 'unlink "$URRTS_XAUTH"' EXIT
 cookie=$(xauth nlist "$DISPLAY")

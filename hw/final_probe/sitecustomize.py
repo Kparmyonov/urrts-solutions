@@ -53,3 +53,34 @@ if os.getenv("URRTS_FINAL_TRACE") and Path(sys.argv[0]).name in (
     "world",
 ):
     attach(Path(sys.argv[0]).name, Path(os.environ["URRTS_FINAL_TRACE"]))
+
+
+if os.getenv("VERIFY_MODE") == "double" and Path(sys.argv[0]).name == "cbba":
+    from urrts_fleet.cbba_node import CbbaNode
+
+    original = CbbaNode.on_orders
+
+    def force_double(node, msg):
+        original(node, msg)
+        if node.name in ("r1", "r2") and not hasattr(node, "_forced"):
+            for order in msg.open:
+                if order.id == "o001":
+                    node._forced = True
+                    node.finalize(order, node.now())
+                    break
+
+    CbbaNode.on_orders = force_double
+
+if os.getenv("VERIFY_MODE") in ("r4", "double") and Path(sys.argv[0]).name == "order_source":
+    import json
+    from urrts_fleet.order_source_node import OrderSource
+
+    receive = OrderSource.on_event
+
+    def record(node, msg):
+        path = Path(os.environ["URRTS_FINAL_TRACE"]) / "events.ndjson"
+        with path.open("a") as out:
+            print(json.dumps(dict(json.loads(msg.data), time=node.now())), file=out)
+        receive(node, msg)
+
+    OrderSource.on_event = record

@@ -1,0 +1,77 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-20-19-31-54-758172-2cce22ed4358-40
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sim2d-1]: process started with pid [74]
+[INFO] [order_source-2]: process started with pid [79]
+[INFO] [cbba-3]: process started with pid [84]
+[INFO] [executor-4]: process started with pid [88]
+[INFO] [traffic-5]: process started with pid [94]
+[INFO] [cbba-6]: process started with pid [100]
+[INFO] [executor-7]: process started with pid [105]
+[INFO] [traffic-8]: process started with pid [119]
+[INFO] [cbba-9]: process started with pid [122]
+[INFO] [executor-10]: process started with pid [127]
+[INFO] [traffic-11]: process started with pid [129]
+[INFO] [cbba-12]: process started with pid [133]
+[INFO] [executor-13]: process started with pid [137]
+[INFO] [traffic-14]: process started with pid [140]
+[INFO] [run_check-15]: process started with pid [142]
+[sim2d-1] [INFO] [1797795123.816499447] [sim2d]: склад 10x16, роботов 4, ускорение 4.0
+[run_check-15] [INFO] [1797795123.835474270] [run_check]: прогон 600 с модельного времени, отказов: 0
+[order_source-2] [WARN] [1797795124.746175902] [order_source]: заказ o001 закреплён дважды: ['r1'] и r3
+[order_source-2] [WARN] [1797795124.757969648] [order_source]: заказ o001 закреплён дважды: ['r1', 'r3'] и r2
+[order_source-2] [WARN] [1797795124.781074723] [order_source]: заказ o001 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[order_source-2] [WARN] [1797795141.156946345] [order_source]: заказ o002 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795143.704235617] [order_source]: заказ o002 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795145.309359559] [order_source]: заказ o002 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[order_source-2] [WARN] [1797795186.525581494] [order_source]: заказ o003 закреплён дважды: ['r2'] и r1
+[order_source-2] [WARN] [1797795186.626564137] [order_source]: заказ o003 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795186.658522655] [order_source]: заказ o003 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[order_source-2] [WARN] [1797795204.050287392] [order_source]: заказ o004 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795205.663269872] [order_source]: заказ o004 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795206.956273380] [order_source]: заказ o004 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[order_source-2] [WARN] [1797795224.536191910] [order_source]: заказ o006 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795226.512966433] [order_source]: заказ o006 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795227.906600352] [order_source]: заказ o006 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[order_source-2] [WARN] [1797795243.182550622] [order_source]: заказ o005 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795246.515874180] [order_source]: заказ o007 закреплён дважды: ['r3'] и r4
+[order_source-2] [WARN] [1797795262.774089673] [order_source]: заказ o008 закреплён дважды: ['r1'] и r2
+[order_source-2] [WARN] [1797795265.537190674] [order_source]: заказ o008 закреплён дважды: ['r1', 'r2'] и r3
+[order_source-2] [WARN] [1797795266.435212279] [order_source]: заказ o008 закреплён дважды: ['r1', 'r2', 'r3'] и r4
+[run_check-15] [INFO] [1797795273.702283826] [run_check]: ИТОГ {"time": 599.45, "orders_created": 9, "orders_open": 1, "orders_delivered": 7, "throughput_per_min": 0.701, "lead_time_mean": 97.41, "lead_time_max": 192.18, "wait_commit_mean": 23.16, "prevented": 0, "resolved": 0, "duplicates": 20, "releases": 0, "path_conflicts": 62, "seed": 9, "faults": ""}
+[INFO] [run_check-15]: process has finished cleanly [pid 142]
+[INFO] [traffic-14]: sending signal 'SIGINT' to process[traffic-14]
+[INFO] [executor-13]: sending signal 'SIGINT' to process[executor-13]
+[INFO] [cbba-12]: sending signal 'SIGINT' to process[cbba-12]
+[INFO] [traffic-11]: sending signal 'SIGINT' to process[traffic-11]
+[INFO] [executor-10]: sending signal 'SIGINT' to process[executor-10]
+[INFO] [cbba-9]: sending signal 'SIGINT' to process[cbba-9]
+[INFO] [traffic-8]: sending signal 'SIGINT' to process[traffic-8]
+[INFO] [executor-7]: sending signal 'SIGINT' to process[executor-7]
+[INFO] [cbba-6]: sending signal 'SIGINT' to process[cbba-6]
+[INFO] [traffic-5]: sending signal 'SIGINT' to process[traffic-5]
+[INFO] [executor-4]: sending signal 'SIGINT' to process[executor-4]
+[INFO] [cbba-3]: sending signal 'SIGINT' to process[cbba-3]
+[INFO] [order_source-2]: sending signal 'SIGINT' to process[order_source-2]
+[INFO] [sim2d-1]: sending signal 'SIGINT' to process[sim2d-1]
+[traffic-14] [WARN] [1797795274.526650223] [r4.traffic.action_server]: Failed to send result response (the client may have gone away)
+[traffic-14] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[traffic-11] [WARN] [1797795274.539408277] [r3.traffic.action_server]: Failed to send result response (the client may have gone away)
+[traffic-11] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[traffic-8] [WARN] [1797795274.562820769] [r2.traffic.action_server]: Failed to send result response (the client may have gone away)
+[traffic-8] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[traffic-5] [WARN] [1797795274.563980998] [r1.traffic.action_server]: Failed to send result response (the client may have gone away)
+[traffic-5] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[INFO] [executor-10]: process has finished cleanly [pid 127]
+[INFO] [cbba-9]: process has finished cleanly [pid 122]
+[INFO] [executor-4]: process has finished cleanly [pid 88]
+[INFO] [cbba-3]: process has finished cleanly [pid 84]
+[INFO] [traffic-14]: process has finished cleanly [pid 140]
+[INFO] [cbba-12]: process has finished cleanly [pid 133]
+[INFO] [executor-7]: process has finished cleanly [pid 105]
+[INFO] [cbba-6]: process has finished cleanly [pid 100]
+[INFO] [traffic-11]: process has finished cleanly [pid 129]
+[INFO] [order_source-2]: process has finished cleanly [pid 79]
+[INFO] [traffic-5]: process has finished cleanly [pid 94]
+[INFO] [traffic-8]: process has finished cleanly [pid 119]
+[INFO] [executor-13]: process has finished cleanly [pid 137]
+[INFO] [sim2d-1]: process has finished cleanly [pid 74]

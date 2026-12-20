@@ -18,7 +18,7 @@ here = Path(__file__).resolve().parent
 
 def run(mode, seed):
     web = mode.startswith("web")
-    assert mode in ("sim", "sim_fail", "web", "web_fail") and seed in (7, 8, 9)
+    assert mode in ("r4", "double", "sim", "sim_fail", "web", "web_fail") and seed in (7, 8, 9)
     root = Path("/results")
     assert shutil.disk_usage(root).free > 2 * 1024**3
     d = root / f"{mode}_{seed}"
@@ -40,11 +40,17 @@ def run(mode, seed):
         ]
     )
     args.extend([f"config:={cfg}", f"seed:={seed}", "duration:=600", f"log_dir:={d}"])
+    if mode in ("r4", "double"):
+        args.remove("duration:=600")
+        args.append("duration:=12" if mode == "r4" else "duration:=100")
+        if mode == "r4":
+            args.append("faults:=2:r2:stop")
     if mode.endswith("_fail"):
         args.append("faults:=300:r2:stop")
     os.environ["ROS_DOMAIN_ID"] = str((100 if web else 60) + seed)
     env = dict(
         os.environ,
+        VERIFY_MODE=mode,
         URRTS_FINAL_TRACE=str(d),
         MOTION_TRACE="1",
         PYTHONPATH=f"{here}/final_probe:{here}:" + os.environ.get("PYTHONPATH", ""),

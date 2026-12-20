@@ -75,3 +75,14 @@ def validate_recovery(config, period):
             or slot / 2 <= period or slot / 4 <= bound):
         raise ValueError("Recovery requires a positive timeout and a slot large enough "
                          "for the auction period and the declared update bound")
+
+
+def conflict(local, peer):
+    """Compare two live assignments of the same version on the executor."""
+    if not local or not peer or local["id"] != peer["id"] or local["robot"] == peer["robot"]:
+        return None
+    if local["loaded"]:
+        return "both_loaded" if peer["loaded"] else None
+    if peer["loaded"] or (peer["at"], peer["robot"]) < (local["at"], local["robot"]):
+        return "yielded"
+    return None

@@ -1,0 +1,143 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-20-19-31-54-759143-2cce22ed4358-34
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sim2d-1]: process started with pid [57]
+[INFO] [order_source-2]: process started with pid [58]
+[INFO] [cbba-3]: process started with pid [60]
+[INFO] [executor-4]: process started with pid [62]
+[INFO] [traffic-5]: process started with pid [65]
+[INFO] [cbba-6]: process started with pid [66]
+[INFO] [executor-7]: process started with pid [67]
+[INFO] [traffic-8]: process started with pid [71]
+[INFO] [cbba-9]: process started with pid [73]
+[INFO] [executor-10]: process started with pid [78]
+[INFO] [traffic-11]: process started with pid [80]
+[INFO] [cbba-12]: process started with pid [85]
+[INFO] [executor-13]: process started with pid [90]
+[INFO] [traffic-14]: process started with pid [107]
+[INFO] [run_check-15]: process started with pid [110]
+[sim2d-1] [INFO] [1797795117.831689032] [sim2d]: склад 10x16, роботов 4, ускорение 4.0
+[run_check-15] [INFO] [1797795122.735332436] [run_check]: прогон 600 с модельного времени, отказов: 0
+[cbba-3] [INFO] [1797795124.125934448] [r1.cbba]: STAR1_CLAIM o001 r1
+[cbba-9] [INFO] [1797795124.237008470] [r3.cbba]: STAR1_CLAIM o001 r3
+[cbba-6] [INFO] [1797795124.385186499] [r2.cbba]: STAR1_CLAIM o001 r2
+[cbba-12] [INFO] [1797795124.818814828] [r4.cbba]: STAR1_CLAIM o001 r4
+[cbba-6] [INFO] [1797795125.138066611] [r2.cbba]: STAR1_YIELD o001 r2 -> r1
+[cbba-12] [INFO] [1797795125.244421327] [r4.cbba]: STAR1_YIELD o001 r4 -> r3
+[cbba-9] [INFO] [1797795125.448081757] [r3.cbba]: STAR1_YIELD o001 r3 -> r2
+[cbba-6] [INFO] [1797795135.684489049] [r2.cbba]: STAR1_CLAIM o002 r2
+[cbba-9] [INFO] [1797795135.803084543] [r3.cbba]: STAR1_CLAIM o002 r3
+[cbba-12] [INFO] [1797795135.805482115] [r4.cbba]: STAR1_CLAIM o002 r4
+[cbba-9] [INFO] [1797795136.717679958] [r3.cbba]: STAR1_YIELD o002 r3 -> r2
+[cbba-12] [INFO] [1797795136.851288171] [r4.cbba]: STAR1_YIELD o002 r4 -> r3
+[cbba-12] [INFO] [1797795186.142506188] [r4.cbba]: STAR1_CLAIM o003 r4
+[cbba-9] [INFO] [1797795186.267433966] [r3.cbba]: STAR1_CLAIM o003 r3
+[cbba-3] [INFO] [1797795186.269624071] [r1.cbba]: STAR1_CLAIM o003 r1
+[cbba-6] [INFO] [1797795186.271930367] [r2.cbba]: STAR1_CLAIM o003 r2
+[cbba-9] [INFO] [1797795187.190554159] [r3.cbba]: STAR1_YIELD o003 r3 -> r4
+[cbba-6] [INFO] [1797795187.305406691] [r2.cbba]: STAR1_YIELD o003 r2 -> r1
+[cbba-3] [INFO] [1797795189.286052075] [r1.cbba]: STAR1_YIELD o003 r1 -> r4
+[cbba-6] [INFO] [1797795203.549859563] [r2.cbba]: STAR1_CLAIM o004 r2
+[cbba-9] [INFO] [1797795203.653891111] [r3.cbba]: STAR1_CLAIM o004 r3
+[cbba-3] [INFO] [1797795203.659098247] [r1.cbba]: STAR1_CLAIM o004 r1
+[cbba-3] [INFO] [1797795204.580611270] [r1.cbba]: STAR1_YIELD o004 r1 -> r2
+[cbba-9] [INFO] [1797795204.580655854] [r3.cbba]: STAR1_YIELD o004 r3 -> r2
+[cbba-3] [INFO] [1797795213.654542259] [r1.cbba]: STAR1_CLAIM o005 r1
+[cbba-12] [INFO] [1797795213.656548373] [r4.cbba]: STAR1_CLAIM o005 r4
+[cbba-9] [INFO] [1797795213.658700474] [r3.cbba]: STAR1_CLAIM o005 r3
+[cbba-12] [INFO] [1797795215.194629987] [r4.cbba]: STAR1_YIELD o005 r4 -> r3
+[cbba-12] [INFO] [1797795215.795230875] [r4.cbba]: STAR1_CLAIM o006 r4
+[cbba-6] [INFO] [1797795225.416394828] [r2.cbba]: STAR1_CLAIM o006 r2
+[cbba-6] [INFO] [1797795228.057643146] [r2.cbba]: STAR1_YIELD o006 r2 -> r4
+[cbba-9] [INFO] [1797795229.040278249] [r3.cbba]: STAR1_YIELD o005 r3 -> r1
+[cbba-6] [INFO] [1797795245.183790522] [r2.cbba]: STAR1_CLAIM o007 r2
+[cbba-9] [INFO] [1797795245.188957155] [r3.cbba]: STAR1_CLAIM o007 r3
+[cbba-3] [INFO] [1797795245.190106704] [r1.cbba]: STAR1_CLAIM o007 r1
+[cbba-3] [INFO] [1797795246.253082608] [r1.cbba]: STAR1_YIELD o007 r1 -> r3
+[cbba-6] [INFO] [1797795246.262546787] [r2.cbba]: STAR1_YIELD o007 r2 -> r3
+[cbba-3] [INFO] [1797795258.917429624] [r1.cbba]: STAR1_CLAIM o008 r1
+[cbba-6] [INFO] [1797795258.919856424] [r2.cbba]: STAR1_CLAIM o008 r2
+[cbba-12] [INFO] [1797795258.920887959] [r4.cbba]: STAR1_CLAIM o008 r4
+[cbba-6] [INFO] [1797795259.958528519] [r2.cbba]: STAR1_YIELD o008 r2 -> r1
+[cbba-6] [INFO] [1797795260.560903496] [r2.cbba]: STAR1_CLAIM o009 r2
+[cbba-12] [INFO] [1797795266.822146484] [r4.cbba]: STAR1_YIELD o008 r4 -> r1
+[run_check-15] [INFO] [1797795272.600290697] [run_check]: ИТОГ {"time": 596.55, "orders_created": 9, "orders_open": 2, "orders_delivered": 7, "throughput_per_min": 0.704, "lead_time_mean": 108.59, "lead_time_max": 161.91, "wait_commit_mean": 43.71, "prevented": 17, "resolved": 0, "duplicates": 0, "releases": 0, "path_conflicts": 0, "seed": 9, "faults": ""}
+[INFO] [run_check-15]: process has finished cleanly [pid 110]
+[INFO] [traffic-14]: sending signal 'SIGINT' to process[traffic-14]
+[INFO] [executor-13]: sending signal 'SIGINT' to process[executor-13]
+[INFO] [cbba-12]: sending signal 'SIGINT' to process[cbba-12]
+[INFO] [traffic-11]: sending signal 'SIGINT' to process[traffic-11]
+[INFO] [executor-10]: sending signal 'SIGINT' to process[executor-10]
+[INFO] [cbba-9]: sending signal 'SIGINT' to process[cbba-9]
+[INFO] [traffic-8]: sending signal 'SIGINT' to process[traffic-8]
+[INFO] [executor-7]: sending signal 'SIGINT' to process[executor-7]
+[INFO] [cbba-6]: sending signal 'SIGINT' to process[cbba-6]
+[INFO] [traffic-5]: sending signal 'SIGINT' to process[traffic-5]
+[INFO] [executor-4]: sending signal 'SIGINT' to process[executor-4]
+[INFO] [cbba-3]: sending signal 'SIGINT' to process[cbba-3]
+[INFO] [order_source-2]: sending signal 'SIGINT' to process[order_source-2]
+[INFO] [sim2d-1]: sending signal 'SIGINT' to process[sim2d-1]
+[traffic-14] Traceback (most recent call last):
+[traffic-14]   File "/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/traffic", line 33, in <module>
+[traffic-14]     sys.exit(load_entry_point('urrts-fleet', 'console_scripts', 'traffic')())
+[traffic-14]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[traffic-14]   File "/home/ubuntu/ws/hw/urrts_ws/build/urrts_fleet/urrts_fleet/traffic_node.py", line 168, in main
+[traffic-14]     ex.spin()
+[traffic-14]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 359, in spin
+[traffic-14]     self._spin_once_impl()
+[traffic-14]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 991, in _spin_once_impl
+[traffic-14]     handler, entity, node = self.wait_for_ready_callbacks(
+[traffic-14]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[traffic-14]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[traffic-14]     return next(self._cb_iter)
+[traffic-14]            ^^^^^^^^^^^^^^^^^^^
+[traffic-14]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[traffic-14]     wait_set = _rclpy.WaitSet(
+[traffic-14]                ^^^^^^^^^^^^^^^
+[traffic-14] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[sim2d-1] Exception in thread Thread-1 (loop):
+[sim2d-1] Traceback (most recent call last):
+[sim2d-1]   File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+[sim2d-1]     self.run()
+[sim2d-1]   File "/usr/lib/python3.12/threading.py", line 1010, in run
+[sim2d-1]     self._target(*self._args, **self._kwargs)
+[sim2d-1]   File "/home/ubuntu/ws/hw/urrts_ws/build/urrts_sim/urrts_sim/sim2d_node.py", line 175, in loop
+[sim2d-1]     self.publish_poses()
+[sim2d-1]   File "/home/ubuntu/ws/hw/urrts_ws/build/urrts_sim/urrts_sim/sim2d_node.py", line 196, in publish_poses
+[sim2d-1]     self.pose_pubs[name].publish(msg)
+[sim2d-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+[sim2d-1]     self.__publisher.publish(msg)
+[sim2d-1] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[executor-13] Traceback (most recent call last):
+[executor-13]   File "/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/executor", line 33, in <module>
+[executor-13]     sys.exit(load_entry_point('urrts-fleet', 'console_scripts', 'executor')())
+[executor-13]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[executor-13]   File "/home/ubuntu/ws/hw/urrts_ws/build/urrts_fleet/urrts_fleet/executor_node.py", line 228, in main
+[executor-13]     rclpy.spin(node)
+[executor-13]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[executor-13]     executor.spin_once()
+[executor-13]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[executor-13]     self._spin_once_impl(timeout_sec)
+[executor-13]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[executor-13]     handler, entity, node = self.wait_for_ready_callbacks(
+[executor-13]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[executor-13]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[executor-13]     return next(self._cb_iter)
+[executor-13]            ^^^^^^^^^^^^^^^^^^^
+[executor-13]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 757, in _wait_for_ready_callbacks
+[executor-13]     wait_set = _rclpy.WaitSet(
+[executor-13]                ^^^^^^^^^^^^^^^
+[executor-13] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[INFO] [cbba-12]: process has finished cleanly [pid 85]
+[INFO] [order_source-2]: process has finished cleanly [pid 58]
+[INFO] [executor-10]: process has finished cleanly [pid 78]
+[INFO] [cbba-9]: process has finished cleanly [pid 73]
+[INFO] [cbba-6]: process has finished cleanly [pid 66]
+[INFO] [traffic-5]: process has finished cleanly [pid 65]
+[INFO] [executor-4]: process has finished cleanly [pid 62]
+[INFO] [traffic-8]: process has finished cleanly [pid 71]
+[INFO] [cbba-3]: process has finished cleanly [pid 60]
+[ERROR] [traffic-14]: process has died [pid 107, exit code 1, cmd '/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/traffic --ros-args -r __node:=traffic -r __ns:=/r4 --params-file /tmp/launch_params_mw5hcl5u --params-file /tmp/launch_params_kp9b1xlp'].
+[INFO] [executor-7]: process has finished cleanly [pid 67]
+[ERROR] [executor-13]: process has died [pid 90, exit code 1, cmd '/home/ubuntu/ws/hw/urrts_ws/install/urrts_fleet/lib/urrts_fleet/executor --ros-args -r __node:=executor -r __ns:=/r4 --params-file /tmp/launch_params_i6snhy6b --params-file /tmp/launch_params_2gqnmb2a'].
+[INFO] [traffic-11]: process has finished cleanly [pid 80]
+[INFO] [sim2d-1]: process has finished cleanly [pid 57]

@@ -1,0 +1,86 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-20-19-31-54-758406-2cce22ed4358-30
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sim2d-1]: process started with pid [83]
+[INFO] [order_source-2]: process started with pid [92]
+[INFO] [cbba-3]: process started with pid [97]
+[INFO] [executor-4]: process started with pid [104]
+[INFO] [traffic-5]: process started with pid [109]
+[INFO] [cbba-6]: process started with pid [116]
+[INFO] [executor-7]: process started with pid [118]
+[INFO] [traffic-8]: process started with pid [121]
+[INFO] [cbba-9]: process started with pid [132]
+[INFO] [executor-10]: process started with pid [134]
+[INFO] [traffic-11]: process started with pid [141]
+[INFO] [cbba-12]: process started with pid [143]
+[INFO] [executor-13]: process started with pid [144]
+[INFO] [traffic-14]: process started with pid [145]
+[INFO] [run_check-15]: process started with pid [146]
+[sim2d-1] [INFO] [1797795122.012514771] [sim2d]: склад 10x16, роботов 4, ускорение 4.0
+[run_check-15] [INFO] [1797795124.479262894] [run_check]: прогон 600 с модельного времени, отказов: 0
+[cbba-12] [INFO] [1797795125.286095152] [r4.cbba]: STAR1_CLAIM o001 r4
+[cbba-3] [INFO] [1797795125.399679336] [r1.cbba]: STAR1_CLAIM o001 r1
+[cbba-6] [INFO] [1797795125.434056094] [r2.cbba]: STAR1_CLAIM o001 r2
+[cbba-9] [INFO] [1797795125.599743207] [r3.cbba]: STAR1_CLAIM o001 r3
+[cbba-9] [INFO] [1797795126.389239407] [r3.cbba]: STAR1_YIELD o001 r3 -> r4
+[cbba-6] [INFO] [1797795126.451423937] [r2.cbba]: STAR1_YIELD o001 r2 -> r1
+[cbba-12] [INFO] [1797795128.470350396] [r4.cbba]: STAR1_YIELD o001 r4 -> r1
+[cbba-12] [INFO] [1797795137.452843011] [r4.cbba]: STAR1_CLAIM o002 r4
+[cbba-6] [INFO] [1797795137.455878534] [r2.cbba]: STAR1_CLAIM o002 r2
+[cbba-9] [INFO] [1797795137.462605215] [r3.cbba]: STAR1_CLAIM o002 r3
+[cbba-12] [INFO] [1797795138.517937242] [r4.cbba]: STAR1_YIELD o002 r4 -> r3
+[cbba-9] [INFO] [1797795138.518621381] [r3.cbba]: STAR1_YIELD o002 r3 -> r2
+[cbba-9] [INFO] [1797795180.600825037] [r3.cbba]: STAR1_CLAIM o003 r3
+[cbba-12] [INFO] [1797795180.601175622] [r4.cbba]: STAR1_CLAIM o003 r4
+[cbba-6] [INFO] [1797795180.607831811] [r2.cbba]: STAR1_CLAIM o003 r2
+[cbba-3] [INFO] [1797795180.615027292] [r1.cbba]: STAR1_CLAIM o003 r1
+[cbba-6] [INFO] [1797795181.630462383] [r2.cbba]: STAR1_YIELD o003 r2 -> r1
+[cbba-12] [INFO] [1797795181.632057790] [r4.cbba]: STAR1_YIELD o003 r4 -> r3
+[cbba-9] [INFO] [1797795181.665771573] [r3.cbba]: STAR1_YIELD o003 r3 -> r2
+[cbba-9] [INFO] [1797795202.312487693] [r3.cbba]: STAR1_CLAIM o004 r3
+[cbba-6] [INFO] [1797795202.313795263] [r2.cbba]: STAR1_CLAIM o004 r2
+[cbba-12] [INFO] [1797795202.314288418] [r4.cbba]: STAR1_CLAIM o004 r4
+[cbba-3] [INFO] [1797795202.319796916] [r1.cbba]: STAR1_CLAIM o004 r1
+[cbba-9] [INFO] [1797795203.314742185] [r3.cbba]: STAR1_YIELD o004 r3 -> r2
+[cbba-12] [INFO] [1797795203.315424199] [r4.cbba]: STAR1_YIELD o004 r4 -> r3
+[cbba-9] [INFO] [1797795203.809879672] [r3.cbba]: STAR1_CLAIM o005 r3
+[cbba-12] [INFO] [1797795203.953957753] [r4.cbba]: STAR1_CLAIM o005 r4
+[cbba-12] [INFO] [1797795204.936895024] [r4.cbba]: STAR1_YIELD o005 r4 -> r3
+[cbba-6] [INFO] [1797795205.215220808] [r2.cbba]: STAR1_YIELD o004 r2 -> r1
+[cbba-12] [INFO] [1797795205.581656377] [r4.cbba]: STAR1_CLAIM o006 r4
+[cbba-6] [INFO] [1797795205.744612534] [r2.cbba]: STAR1_CLAIM o006 r2
+[cbba-6] [INFO] [1797795207.760645331] [r2.cbba]: STAR1_YIELD o006 r2 -> r4
+[cbba-6] [INFO] [1797795218.936898055] [r2.cbba]: STAR1_CLAIM o007 r2
+[cbba-3] [INFO] [1797795222.436931829] [r1.cbba]: STAR1_CLAIM o007 r1
+[cbba-9] [INFO] [1797795222.939011479] [r3.cbba]: STAR1_CLAIM o007 r3
+[cbba-9] [INFO] [1797795223.484393472] [r3.cbba]: STAR1_YIELD o007 r3 -> r1
+[cbba-3] [INFO] [1797795229.219053805] [r1.cbba]: STAR1_YIELD o007 r1 -> r2
+[run_check-15] [INFO] [1797795274.253042865] [run_check]: ИТОГ {"time": 599.9, "orders_created": 7, "orders_open": 0, "orders_delivered": 7, "throughput_per_min": 0.7, "lead_time_mean": 99.98, "lead_time_max": 147.26, "wait_commit_mean": 36.38, "prevented": 15, "resolved": 0, "duplicates": 0, "releases": 0, "path_conflicts": 2, "seed": 7, "faults": ""}
+[INFO] [run_check-15]: process has finished cleanly [pid 146]
+[INFO] [traffic-14]: sending signal 'SIGINT' to process[traffic-14]
+[INFO] [executor-13]: sending signal 'SIGINT' to process[executor-13]
+[INFO] [cbba-12]: sending signal 'SIGINT' to process[cbba-12]
+[INFO] [traffic-11]: sending signal 'SIGINT' to process[traffic-11]
+[INFO] [executor-10]: sending signal 'SIGINT' to process[executor-10]
+[INFO] [cbba-9]: sending signal 'SIGINT' to process[cbba-9]
+[INFO] [traffic-8]: sending signal 'SIGINT' to process[traffic-8]
+[INFO] [executor-7]: sending signal 'SIGINT' to process[executor-7]
+[INFO] [cbba-6]: sending signal 'SIGINT' to process[cbba-6]
+[INFO] [traffic-5]: sending signal 'SIGINT' to process[traffic-5]
+[INFO] [executor-4]: sending signal 'SIGINT' to process[executor-4]
+[INFO] [cbba-3]: sending signal 'SIGINT' to process[cbba-3]
+[INFO] [order_source-2]: sending signal 'SIGINT' to process[order_source-2]
+[INFO] [sim2d-1]: sending signal 'SIGINT' to process[sim2d-1]
+[INFO] [traffic-5]: process has finished cleanly [pid 109]
+[INFO] [cbba-12]: process has finished cleanly [pid 143]
+[INFO] [cbba-9]: process has finished cleanly [pid 132]
+[INFO] [cbba-6]: process has finished cleanly [pid 116]
+[INFO] [executor-7]: process has finished cleanly [pid 118]
+[INFO] [cbba-3]: process has finished cleanly [pid 97]
+[INFO] [executor-13]: process has finished cleanly [pid 144]
+[INFO] [executor-10]: process has finished cleanly [pid 134]
+[INFO] [executor-4]: process has finished cleanly [pid 104]
+[INFO] [traffic-14]: process has finished cleanly [pid 145]
+[INFO] [order_source-2]: process has finished cleanly [pid 92]
+[INFO] [sim2d-1]: process has finished cleanly [pid 83]
+[INFO] [traffic-11]: process has finished cleanly [pid 141]
+[INFO] [traffic-8]: process has finished cleanly [pid 121]

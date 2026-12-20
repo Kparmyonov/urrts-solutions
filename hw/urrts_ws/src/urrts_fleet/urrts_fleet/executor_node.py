@@ -17,6 +17,7 @@ from urrts_interfaces.msg import RobotStatus
 from urrts_sim.warehouse import Warehouse
 from geometry_msgs.msg import PoseStamped
 
+from .claims import conflict
 from .executor_core import Executor
 
 
@@ -33,6 +34,8 @@ class ExecutorNode(Node):
         rc = self.wh.cfg["robots"]
         self.home = rc["homes"][rc["names"].index(self.name)]
         self.speed, self.handle_time = self.wh.robot_speed(self.name), float(rc["handle_time"])
+        self.commit_time = None
+        self.reported = set()
         self.fsm = Executor(self.home)
         self.station = self.home          # последняя достигнутая станция
         self.target = None
@@ -59,13 +62,35 @@ class ExecutorNode(Node):
     def on_pose(self, msg):
         self.x, self.y = msg.pose.position.x, msg.pose.position.y
 
+    def assignment(self):
+        if not self.fsm.order or self.fsm.state == "FAILED":
+            return None
+        return dict(id=self.fsm.order, robot=self.name, at=self.commit_time,
+                    loaded=self.fsm.state in ("TO_DROP", "UNLOADING"))
+
     def on_assign(self, msg):
         o = json.loads(msg.data)
+        if "completed" in o:
+            self.dispatch(("yield", o["completed"]))
+            return
+        if "peer" in o:
+            peer = o["peer"]
+            outcome = conflict(self.assignment(), peer)
+            if outcome == "yielded":
+                self.winner = peer["robot"]
+                self.dispatch(("yield", peer["id"]))
+            elif outcome == "both_loaded" and peer["id"] not in self.reported:
+                self.reported.add(peer["id"])
+                self.publish_event(outcome, peer["id"])
+            return
         cmds = self.fsm.assign(o["id"], o["pickup"], o["drop"])
         if not cmds and self.fsm.order != o["id"]:
             # автомат не принял заказ (занят или отказ) — вернуть в аукцион
             self.publish_event("released", o["id"])
             return
+        if cmds:
+            self.commit_time = o.get("at", self.now())
+            self.winner = None
         self.run(cmds)
 
     def dispatch(self, event):
@@ -86,6 +111,10 @@ class ExecutorNode(Node):
                     self.cancel_pending = True
                     if self.goal_handle is not None:
                         self.goal_handle.cancel_goal_async()
+            elif cmd == "yielded":
+                self.target = None
+                self.events.publish(String(data=json.dumps(dict(
+                    robot=self.name, event=cmd, order=arg, winner=self.winner))))
             elif cmd == "release":
                 self.publish_event("released", arg)
             elif cmd == "delivered":
@@ -171,7 +200,7 @@ class ExecutorNode(Node):
         return t
 
     def publish_state(self):
-        st = {"state": self.fsm.state, "station": self.station, "order": self.fsm.order or "",
+        st = {"assignment": self.assignment(), "state": self.fsm.state, "station": self.station, "order": self.fsm.order or "",
               "drop": self.fsm.drop if self.fsm.order else "", "free_in": self.free_in()}
         self.state_pub.publish(String(data=json.dumps(st)))
         msg = RobotStatus(robot=self.name, state=self.fsm.state, order_id=self.fsm.order or "",

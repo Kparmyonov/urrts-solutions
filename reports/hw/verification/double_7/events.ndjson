@@ -1,0 +1,12 @@
+{"robot": "r1", "event": "committed", "order": "o001", "time": 0.5499999990000001}
+{"robot": "r2", "event": "committed", "order": "o001", "time": 0.5499999990000001}
+{"robot": "r2", "event": "yielded", "order": "o001", "winner": "r1", "time": 0.65}
+{"robot": "r2", "event": "committed", "order": "o003", "time": 3.2499999990000004}
+{"robot": "r3", "event": "committed", "order": "o004", "time": 3.299999999}
+{"robot": "r4", "event": "committed", "order": "o002", "time": 3.3999999990000003}
+{"robot": "r1", "event": "delivered", "order": "o001", "time": 65.449999999}
+{"robot": "r1", "event": "committed", "order": "o010", "time": 65.49999999900001}
+{"robot": "r2", "event": "delivered", "order": "o003", "time": 84.899999999}
+{"robot": "r2", "event": "committed", "order": "o009", "time": 84.949999999}
+{"robot": "r3", "event": "delivered", "order": "o004", "time": 92.199999999}
+{"robot": "r3", "event": "committed", "order": "o007", "time": 92.24999999900001}
