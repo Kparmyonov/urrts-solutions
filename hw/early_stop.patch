@@ -1,0 +1,12 @@
+--- a/hw/urrts_ws/src/urrts_bringup/urrts_bringup/run_check.py
++++ b/hw/urrts_ws/src/urrts_bringup/urrts_bringup/run_check.py
+@@ -34,6 +34,9 @@
+         self.done = False
+         self.inject = self.create_client(InjectFault, "/sim/inject")
+         self.stop_pubs = {}
++        for _, robot, fault, _ in self.faults:
++            if fault == "stop" and robot not in self.stop_pubs:
++                self.stop_pubs[robot] = self.create_publisher(String, "/%s/stop" % robot, 10)
+         self.create_subscription(String, "/fleet/metrics",
+                                  lambda m: setattr(self, "metrics", json.loads(m.data)), 10)
+         self.create_timer(0.2, self.tick)

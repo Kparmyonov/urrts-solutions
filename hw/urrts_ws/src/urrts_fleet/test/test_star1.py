@@ -71,3 +71,76 @@ class TestClaims(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_recovery_after_owner_crash():
+    from urrts_fleet.claims import recovery_owner
+    names = ['r1', 'r2', 'r3', 'r4']
+    nodes = [Claims(n, names) for n in names]
+    nodes[0].propose('x', 1)
+    for node in nodes[1:]:
+        node.receive(nodes[0].packet())
+    # No surviving node can finalize by unanimity.
+    assert not any(n.ready('x') for n in nodes[1:])
+    assert [recovery_owner(names, t, 10, 4) for t in (9,10,11,13,14,15,19,23,27)] == [
+        None, None, 'r1', None, None, 'r2', 'r3', 'r4', 'r1']
+
+
+def test_reconnect_after_long_partition():
+    a, b = [Claims(n, ['a','b']) for n in ['a','b']]
+    a.propose('o', 1)
+    b.propose('o', 2)
+    assert not a.ready('o') and not b.ready('o')
+    assert b.receive(a.packet()) == [('o','a')]
+    a.receive(b.packet())
+    assert a.ready('o') and not b.ready('o')
+
+
+def test_recovery_rejects_slots_without_refresh_margin():
+    import pytest
+    from urrts_fleet.claims import validate_recovery
+    for slot in [4, 20, 24]:
+        with pytest.raises(ValueError):
+            validate_recovery(dict(timeout=10, slot=slot, update_bound=6), .5)
+    validate_recovery(dict(timeout=10, slot=28, update_bound=6), .5)
+
+
+def test_recovery_keeps_younger_claim_and_uses_oldest_open_order():
+    """Run against actual node methods with a stub only for ROS publishers."""
+    import pytest
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    pytest.importorskip("rclpy")
+    from urrts_fleet.cbba_node import CbbaNode
+    from urrts_fleet.cbba_core import CbbaAgent
+
+    def order(oid, sec):
+        return SimpleNamespace(id=oid, created=SimpleNamespace(sec=sec, nanosec=0),
+                               pickup="P1", drop="D1")
+
+    class Fixture:
+        recover = CbbaNode.recover
+        withdraw = CbbaNode.withdraw
+        finalize = CbbaNode.finalize
+
+    robot = Fixture()
+    robot.name = "r1"
+    robot.wh = SimpleNamespace(cfg={"robots": {"names": ["r1", "r2"]}})
+    robot.agent = CbbaAgent(robot.name, None)
+    robot.claims = Claims(robot.name, ["r1", "r2"])
+    robot.recovery = {"timeout": 10, "slot": 4}
+    robot.candidate = order("new", 10)
+    robot.claims.propose("new", 11)
+    robot.open_snapshot = {"new": robot.candidate, "second": order("second", 1),
+                           "old": order("old", 0)}
+    robot.assign_pub = Mock()
+    robot.events = Mock()
+    robot.snapshot_time = 11.8
+    robot.recover(12, False)
+    assert robot.pending == "old"
+    assert robot.candidate.id == "new"
+    assert robot.agent.committed == {"old"}
+    robot.assign_pub.publish.assert_called_once()
+    # Reception too long ago: the next eligible order must wait.
+    robot.recover(13, False)
+    robot.assign_pub.publish.assert_called_once()

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans" font-size="16" fill="#16304a">
+<text x="20" y="24">Потери, %</text><text x="150" y="24">Согласовано из 18</text>
+<text x="490" y="24">Медиана времени, с</text>
+<rect x="150" y="40" width="224" height="22" fill="#236995"/>
+<text x="382" y="57">16</text>
+<rect x="490" y="40" width="115.89999999999999" height="22" fill="#af5229"/>
+<text x="613.9" y="57">3,05</text>
+<text x="50" y="57">0</text>
+<rect x="150" y="82" width="196" height="22" fill="#236995"/>
+<text x="354" y="99">14</text>
+<rect x="490" y="82" width="133.0" height="22" fill="#af5229"/>
+<text x="631.0" y="99">3,50</text>
+<text x="50" y="99">10</text>
+<rect x="150" y="124" width="224" height="22" fill="#236995"/>
+<text x="382" y="141">16</text>
+<rect x="490" y="124" width="114.0" height="22" fill="#af5229"/>
+<text x="612.0" y="141">3,00</text>
+<text x="50" y="141">20</text>
+<rect x="150" y="166" width="210" height="22" fill="#236995"/>
+<text x="368" y="183">15</text>
+<rect x="490" y="166" width="114.0" height="22" fill="#af5229"/>
+<text x="612.0" y="183">3,00</text>
+<text x="50" y="183">30</text>
+<rect x="150" y="208" width="182" height="22" fill="#236995"/>
+<text x="340" y="225">13</text>
+<rect x="490" y="208" width="152.0" height="22" fill="#af5229"/>
+<text x="650.0" y="225">4,00</text>
+<text x="50" y="225">40</text>
+<rect x="150" y="250" width="168" height="22" fill="#236995"/>
+<text x="326" y="267">12</text>
+<rect x="490" y="250" width="161.5" height="22" fill="#af5229"/>
+<text x="659.5" y="267">4,25</text>
+<text x="50" y="267">50</text>
+</g></svg>

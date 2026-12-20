@@ -1,0 +1,45 @@
+0.55 /r4/radio_out r4 0.55 - 0 False
+0.55 /r2/radio_out r2 0.55 - 0 False
+1.0 /r2/radio_out r2 1.0  0.0 False
+1.0 /r4/radio_out r4 1.0  0.0 False
+1.0 /r2/radio_in r4 1.0  0.0 False
+1.0 /r2/radio_in r1 1.0  0.0 False
+1.0 /r4/radio_in r3 1.0  0.0 False
+1.5 /r4/radio_out r4 1.5 r4 0.2934 False
+1.5 /r2/radio_out r2 1.5 r2 0.3841 False
+1.5 /r2/radio_in r1 1.5  0.0 False
+1.5 /r2/radio_in r3 1.5 r3 0.3246 False
+1.5 /r4/radio_in r3 1.5 r3 0.3246 False
+1.5 /r2/radio_in r4 1.5 r4 0.2934 False
+2.0 /r2/radio_out r2 2.0 r2 0.3841 False
+2.0 /r4/radio_out r4 2.0 r4 0.9096 False
+2.0 /r2/radio_in r1 2.0 r2 0.3841 False
+2.0 /r4/radio_in r2 2.0 r2 0.3841 False
+2.0 /r2/radio_in r3 2.0 r3 0.3246 False
+2.0 /r4/radio_in r3 2.0 r3 0.3246 False
+2.55 /r4/radio_out r4 2.55 r4 0.9096 False
+2.55 /r2/radio_out r2 2.55 r2 1.1907 False
+2.55 /r2/radio_in r1 2.55 r2 0.3841 False
+2.55 /r2/radio_in r3 2.55 r3 1.0062 False
+2.55 /r4/radio_in r3 2.55 r3 1.0062 False
+2.55 /r2/radio_in r4 2.55 r4 0.9096 False
+3.05 /r2/radio_out r2 3.05 r2 1.1907 False
+3.05 /r4/radio_out r4 3.05 r4 2.8195 False
+3.05 /r2/radio_in r1 3.05 r3 1.0062 False
+3.05 /r2/radio_in r3 3.05 r2 1.1907 False
+3.05 /r4/radio_in r3 3.05 r2 1.1907 False
+3.55 /fleet/events {"robot": "r2", "event": "committed", "order": "o006"}
+3.55 /r2/radio_out r2 3.55 - 0 True
+3.55 /fleet/events {"robot": "r4", "event": "committed", "order": "o006"}
+3.55 /r4/radio_out r4 3.55 - 0 True
+3.55 /r4/radio_in r2 3.55 - 0 True
+3.55 /r2/radio_in r3 3.55 r4 2.8195 False
+3.55 /r4/radio_in r3 3.55 r4 2.8195 False
+3.55 /r2/radio_in r4 3.55 - 0 True
+3.55 /r2/radio_in r1 3.55 r2 1.1907 False
+4.0 /r2/radio_out r2 4.05 - 0 True
+4.05 /r4/radio_out r4 4.05 - 0 True
+4.05 /r4/radio_in r2 4.05 - 0 True
+4.05 /r2/radio_in r1 4.05 - 0 True
+4.05 /r4/radio_in r3 4.05 - 0 True
+4.05 /r2/radio_in r4 4.05 - 0 True

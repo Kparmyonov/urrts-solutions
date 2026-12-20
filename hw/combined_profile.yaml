@@ -1,0 +1,10 @@
+# Overlay for the variant 7 Sim2D warehouse. Keep the original course file intact.
+cbba:
+  period: 0.05
+  claim_guard: true
+  claim_recovery:
+    timeout: 10.0
+    slot: 28.0
+    update_bound: 6.0
+traffic:
+  stale_after: 8.0

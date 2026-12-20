@@ -37,6 +37,9 @@ class ExecutorNode(Node):
         self.station = self.home          # последняя достигнутая станция
         self.target = None
         self.goal_handle = None
+        self.awaiting_accept = False
+        self.cancel_pending = False
+        self.replacement = None
         self.idle_since = 0.0
         self.x = self.y = 0.0
         self.goto = ActionClient(self, GoTo, "goto")
@@ -76,9 +79,13 @@ class ExecutorNode(Node):
             elif cmd == "handle":
                 self.send_handle(arg == "pick")
             elif cmd == "cancel":
-                if self.goal_handle is not None:
-                    self.goal_handle.cancel_goal_async()
-                    self.goal_handle = None
+                # A cancel response is not a completion barrier. The old
+                # execute() can still clear the shared route until its result.
+                self.replacement = None
+                if not self.cancel_pending and (self.awaiting_accept or self.goal_handle is not None):
+                    self.cancel_pending = True
+                    if self.goal_handle is not None:
+                        self.goal_handle.cancel_goal_async()
             elif cmd == "release":
                 self.publish_event("released", arg)
             elif cmd == "delivered":
@@ -87,30 +94,52 @@ class ExecutorNode(Node):
 
     # --- действия -----------------------------------------------------------
     def send_goto(self, station):
+        if self.cancel_pending:
+            self.replacement = station
+            return
         if not self.goto.wait_for_server(timeout_sec=2.0):
             self.get_logger().error("нет сервера goto")
             self.dispatch(("nav_failed", None))
             return
+        self.awaiting_accept = True
         fut = self.goto.send_goal_async(GoTo.Goal(station=station))
         fut.add_done_callback(lambda f: self.on_goal(f, "goto", station))
 
     def send_handle(self, pick):
         station = self.fsm.pickup if pick else self.fsm.drop
+        self.awaiting_accept = True
         fut = self.handle_client.send_goal_async(Handle.Goal(pick=pick, station=station))
         fut.add_done_callback(lambda f: self.on_goal(f, "handle", station))
 
+    def finish_cancel(self):
+        station = self.replacement
+        self.cancel_pending = False
+        self.replacement = None
+        if station is not None and self.fsm.state != "FAILED":
+            self.send_goto(station)
+
     def on_goal(self, fut, kind, station):
+        self.awaiting_accept = False
         gh = fut.result()
         if not gh.accepted:
+            if self.cancel_pending:
+                self.finish_cancel()
+                return
             self.dispatch(("nav_failed", None) if kind == "goto" else ("handle_failed", None))
             return
         self.goal_handle = gh
         gh.get_result_async().add_done_callback(lambda f: self.on_result(f, gh, kind, station))
 
+        if self.cancel_pending:
+            gh.cancel_goal_async()
+
     def on_result(self, fut, gh, kind, station):
         if gh is not self.goal_handle:
             return                      # результат отменённой цели
         self.goal_handle = None
+        if self.cancel_pending:
+            self.finish_cancel()
+            return
         res = fut.result().result
         if kind == "goto":
             if res.success:

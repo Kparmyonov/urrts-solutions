@@ -1,0 +1,2 @@
+run,robot,state,order,stationary,last_goal,goal_id,late_clear_id,want,remaining,active
+x1/uniform_9,r3,TO_PICKUP,o027,178.0,420.5,40ab484d8d544d43b203a5165f660ba6,c689871f2dee42ebaf7cca3db13221cb,,0,True

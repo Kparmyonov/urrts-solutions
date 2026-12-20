@@ -15,7 +15,7 @@ from std_msgs.msg import String
 from urrts_interfaces.msg import OrderArray, RadioPacket
 from urrts_sim.warehouse import Warehouse
 
-from .claims import Claims
+from .claims import Claims, recovery_owner, validate_recovery
 from .cbba_core import CbbaAgent, Order
 
 
@@ -31,6 +31,11 @@ class CbbaNode(Node):
                                speed=self.wh.robot_speed(self.name), handle_time=float(rc["handle_time"]))
         self.claims = Claims(self.name, rc["names"]) if cc.get("claim_guard", False) else None
         self.candidate = None
+        self.recovery = cc.get("claim_recovery") if self.claims else None
+        if self.recovery:
+            validate_recovery(self.recovery, float(cc["period"]))
+        self.open_snapshot = {}
+        self.snapshot_time = None
         self.stale_after = float(cc["stale_after"])
         self.commit_after = float(cc["commit_after"])
         self.lost_after = float(cc["lost_after"])
@@ -53,6 +58,9 @@ class CbbaNode(Node):
         return self.get_clock().now().nanoseconds * 1e-9
 
     def on_orders(self, msg):
+        if self.recovery:
+            self.open_snapshot = {o.id: o for o in msg.open}
+            self.snapshot_time = self.now()
         for oid in msg.done:
             if self.claims:
                 self.claims.close(oid)
@@ -69,6 +77,8 @@ class CbbaNode(Node):
         if pkt.topic != "cbba":
             return
         st = json.loads(pkt.payload)
+        if st["stamp"] < self.neigh.get(pkt.sender, {}).get("stamp", -1):
+            return
         self.neigh[pkt.sender] = st
         if self.claims:
             for oid, winner in self.claims.receive(st.get("claims", {})):
@@ -109,6 +119,9 @@ class CbbaNode(Node):
         ag.build_bundle()
         ag.consensus(self.neigh, now, self.stale_after)
         ag.forget_silent_winners(now, self.lost_after)
+        if self.recovery:
+            self.recover(now, busy)
+            busy = busy or self.pending is not None
         ag.build_bundle()
         if self.claims:
             for oid in ag.committed - self.claims.closed:
@@ -125,6 +138,31 @@ class CbbaNode(Node):
             st["claims"] = self.claims.packet()
         if rclpy.ok():
             self.radio.publish(RadioPacket(sender=self.name, topic="cbba", payload=json.dumps(st)))
+
+    def recover(self, now, busy):
+        # One clock and bounded infrastructure latency are required. The
+        # source only advertises open orders. All scheduling is local.
+        timeout = float(self.recovery["timeout"])
+        slot = float(self.recovery["slot"])
+        names = self.wh.cfg["robots"]["names"]
+        if self.candidate and self.candidate.id not in self.open_snapshot:
+            self.claims.close(self.candidate.id)
+            self.candidate = None
+        for o in sorted(self.open_snapshot.values(),
+                        key=lambda o: (o.created.sec, o.created.nanosec, o.id)):
+            oid = o.id
+            age = now - (o.created.sec + o.created.nanosec * 1e-9)
+            owner = recovery_owner(names, age, timeout, slot)
+            if age < timeout:
+                continue
+            self.withdraw(oid)
+            self.claims.close(oid)
+            if self.candidate and self.candidate.id == oid:
+                self.candidate = None
+            if (not busy and owner == self.name and oid not in self.agent.committed
+                    and now - self.snapshot_time < slot / 4):
+                self.finalize(o, now)
+                busy = True
 
     def maybe_commit(self, now, busy):
         """Закрепить первый заказ маршрута за роботом, если исполнитель свободен,
@@ -160,7 +198,9 @@ class CbbaNode(Node):
     def finalize(self, o, now):
         if self.claims:
             self.claims.close(o.id)
-            self.candidate = None
+            # Do not abandon another live proposal when recovering older work.
+            if self.candidate and self.candidate.id == o.id:
+                self.candidate = None
         self.agent.remove_order(o.id)
         self.pending = o.id
         self.head_since = (None, now)

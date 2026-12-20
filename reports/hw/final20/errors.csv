@@ -1,0 +1,90 @@
+run,phase,message
+web_7,shutdown,[bt_navigator-13] [ERROR] [1797758689.613260186] [r1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_7,shutdown,"[bridge-15] [ERROR] [1797758689.704971149] [r1.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_7,shutdown,[bridge-15] Traceback (most recent call last):
+web_7,shutdown,"[ERROR] [ros2_supervisor.py-2]: process has died [pid 104, exit code -2, cmd '/opt/ros/jazzy/lib/webots_ros2_driver/ros2_supervisor.py --ros-args -r __ns:=/Ros2Supervisor -r /Ros2Supervisor/clock:=/clock']."
+web_8,shutdown,"[bridge-39] [ERROR] [1797759328.312438716] [r3.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_8,shutdown,[bridge-39] Traceback (most recent call last):
+web_8,shutdown,[bt_navigator-37] [ERROR] [1797759328.324796935] [r3.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_8,shutdown,"[bridge-27] [ERROR] [1797759328.540564939] [r2.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_8,shutdown,[bridge-27] Traceback (most recent call last):
+web_8,shutdown,[bt_navigator-25] [ERROR] [1797759328.577717499] [r2.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_8,shutdown,"[ERROR] [ros2_supervisor.py-2]: process has died [pid 104, exit code -2, cmd '/opt/ros/jazzy/lib/webots_ros2_driver/ros2_supervisor.py --ros-args -r __ns:=/Ros2Supervisor -r /Ros2Supervisor/clock:=/clock']."
+web_8,shutdown,"[bridge-15] [ERROR] [1797759328.834928728] [r1.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_8,shutdown,[bridge-15] Traceback (most recent call last):
+web_8,shutdown,[bt_navigator-13] [ERROR] [1797759328.836250546] [r1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_8,shutdown,[world-5] Traceback (most recent call last):
+web_8,shutdown,"[ERROR] [world-5]: process has died [pid 107, exit code 1, cmd '/home/ubuntu/ws/hw/urrts_ws/install/urrts_webots/lib/urrts_webots/world --ros-args -r __node:=world --params-file /tmp/launch_params_tpifdn9d --params-file /tmp/launch_params_sovuq2md']."
+web_9,shutdown,"[bridge-39] [ERROR] [1797759954.353151528] [r3.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_9,shutdown,[bt_navigator-37] [ERROR] [1797759954.359149586] [r3.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_9,shutdown,[bridge-39] Traceback (most recent call last):
+web_9,shutdown,[bt_navigator-25] [ERROR] [1797759954.534957228] [r2.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_9,shutdown,"[bridge-27] [ERROR] [1797759954.580286214] [r2.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_9,shutdown,[bridge-27] Traceback (most recent call last):
+web_9,shutdown,"[ERROR] [ros2_supervisor.py-2]: process has died [pid 104, exit code -2, cmd '/opt/ros/jazzy/lib/webots_ros2_driver/ros2_supervisor.py --ros-args -r __ns:=/Ros2Supervisor -r /Ros2Supervisor/clock:=/clock']."
+web_9,shutdown,"[bridge-15] [ERROR] [1797759954.694053363] [r1.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_9,shutdown,[bridge-15] Traceback (most recent call last):
+web_9,shutdown,[bt_navigator-13] [ERROR] [1797759954.742168277] [r1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_fail_7,run,[controller_server-23] [ERROR] [1797760322.300701765] [r2.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-11] [ERROR] [1797760322.986851102] [r1.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-23] [ERROR] [1797760353.011511327] [r2.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-11] [ERROR] [1797760353.637430870] [r1.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-23] [ERROR] [1797760383.670518418] [r2.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-11] [ERROR] [1797760384.296823786] [r1.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-23] [ERROR] [1797760414.190887177] [r2.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-11] [ERROR] [1797760414.817276723] [r1.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-11] [ERROR] [1797760455.115345406] [r1.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-11] [ERROR] [1797760485.835989418] [r1.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-11] [ERROR] [1797760517.295525164] [r1.controller_server]: Failed to make progress
+web_fail_7,run,[controller_server-11] [ERROR] [1797760547.815764830] [r1.controller_server]: Failed to make progress
+web_fail_7,shutdown,"[bridge-39] [ERROR] [1797760580.205521293] [r3.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_fail_7,shutdown,[bridge-39] Traceback (most recent call last):
+web_fail_7,shutdown,[bt_navigator-37] [ERROR] [1797760580.210396810] [r3.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_fail_7,shutdown,"[ERROR] [ros2_supervisor.py-2]: process has died [pid 104, exit code -2, cmd '/opt/ros/jazzy/lib/webots_ros2_driver/ros2_supervisor.py --ros-args -r __ns:=/Ros2Supervisor -r /Ros2Supervisor/clock:=/clock']."
+web_fail_7,shutdown,"[bridge-15] [ERROR] [1797760580.682150562] [r1.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_fail_7,shutdown,[bridge-15] Traceback (most recent call last):
+web_fail_7,shutdown,[bt_navigator-13] [ERROR] [1797760580.695573829] [r1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_fail_8,run,[controller_server-23] [ERROR] [1797760931.072254420] [r2.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-23] [ERROR] [1797760977.393159610] [r2.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-35] [ERROR] [1797760977.646752785] [r3.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-35] [ERROR] [1797761008.308179144] [r3.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-23] [ERROR] [1797761008.700746664] [r2.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-23] [ERROR] [1797761039.322422282] [r2.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-35] [ERROR] [1797761039.716002636] [r3.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-35] [ERROR] [1797761070.236156251] [r3.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-23] [ERROR] [1797761110.602119862] [r2.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-35] [ERROR] [1797761110.858735084] [r3.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-23] [ERROR] [1797761141.272517541] [r2.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-35] [ERROR] [1797761141.499795117] [r3.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-35] [ERROR] [1797761172.708676568] [r3.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-23] [ERROR] [1797761182.712055792] [r2.controller_server]: Failed to make progress
+web_fail_8,run,[controller_server-35] [ERROR] [1797761203.330482053] [r3.controller_server]: Failed to make progress
+web_fail_8,shutdown,[bt_navigator-37] [ERROR] [1797761205.532930048] [r3.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+web_fail_8,shutdown,"[bridge-39] [ERROR] [1797761205.538165026] [r3.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_fail_8,shutdown,[bridge-39] Traceback (most recent call last):
+web_fail_8,shutdown,"[bridge-27] [ERROR] [1797761205.753843248] [r2.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_fail_8,shutdown,"[ERROR] [ros2_supervisor.py-2]: process has died [pid 104, exit code -2, cmd '/opt/ros/jazzy/lib/webots_ros2_driver/ros2_supervisor.py --ros-args -r __ns:=/Ros2Supervisor -r /Ros2Supervisor/clock:=/clock']."
+web_fail_8,shutdown,[bt_navigator-25] [ERROR] [1797761205.780706079] [r2.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_fail_8,shutdown,[bridge-27] Traceback (most recent call last):
+web_fail_8,shutdown,"[bridge-15] [ERROR] [1797761206.078949951] [r1.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_fail_8,shutdown,[bridge-15] Traceback (most recent call last):
+web_fail_8,shutdown,[bt_navigator-13] [ERROR] [1797761206.088946266] [r1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_fail_9,run,[controller_server-23] [ERROR] [1797761556.296288116] [r2.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-23] [ERROR] [1797761586.966901298] [r2.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-23] [ERROR] [1797761617.616182028] [r2.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-23] [ERROR] [1797761662.836794380] [r2.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-35] [ERROR] [1797761663.192826475] [r3.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-35] [ERROR] [1797761693.712857937] [r3.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-23] [ERROR] [1797761708.716237906] [r2.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-35] [ERROR] [1797761724.392741461] [r3.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-23] [ERROR] [1797761739.366840375] [r2.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-35] [ERROR] [1797761754.913058213] [r3.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-35] [ERROR] [1797761795.941943959] [r3.controller_server]: Failed to make progress
+web_fail_9,run,[controller_server-35] [ERROR] [1797761826.462317357] [r3.controller_server]: Failed to make progress
+web_fail_9,shutdown,"[bridge-39] [ERROR] [1797761830.488364680] [r3.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_fail_9,shutdown,[bridge-39] Traceback (most recent call last):
+web_fail_9,shutdown,[bt_navigator-37] [ERROR] [1797761830.492903154] [r3.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_fail_9,shutdown,"[bridge-15] [ERROR] [1797761830.814057868] [r1.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004"
+web_fail_9,shutdown,[bridge-15] Traceback (most recent call last):
+web_fail_9,shutdown,[bt_navigator-13] [ERROR] [1797761830.843109618] [r1.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+web_fail_9,shutdown,"[ERROR] [ros2_supervisor.py-2]: process has died [pid 104, exit code -2, cmd '/opt/ros/jazzy/lib/webots_ros2_driver/ros2_supervisor.py --ros-args -r __ns:=/Ros2Supervisor -r /Ros2Supervisor/clock:=/clock']."
