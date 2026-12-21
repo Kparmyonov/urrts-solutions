@@ -16,6 +16,7 @@
     ("handled", None)    — погрузка или разгрузка завершена;
     ("handle_failed", None);
     ("no_orders", None)  — заказов нет дольше порога простоя;
+    ("yield", id)        — уступить заказ до завершения погрузки;
     ("stop", None)       — внешний аварийный останов;
     ("reset", None).
 
@@ -67,6 +68,11 @@ class Executor:
                     self.state = "IDLE"
                     return []
             return []
+
+        if name == "yield" and data == self.order and self.state in ("TO_PICKUP", "LOADING"):
+            self.order = None
+            self.state = "IDLE"
+            return [("cancel", None), ("yielded", data)]
 
         if name == "stop":
             cmds = [("cancel", None)]

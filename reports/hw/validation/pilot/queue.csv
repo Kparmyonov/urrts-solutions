@@ -1,0 +1,64 @@
+run,order,status,deliveries,reissues,events
+after_7,o001,r1=FAILED,0,0,r1:committed:o001
+after_7,o002,delivered,1,0,r4:committed:o002 r4:delivered:o002
+after_7,o003,delivered,1,0,r2:committed:o003 r2:delivered:o003
+after_8,o001,delivered,1,0,r2:committed:o001 r2:delivered:o001
+after_8,o002,r1=FAILED,0,0,r1:committed:o002
+after_8,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+after_9,o001,delivered,1,0,r4:committed:o001 r4:delivered:o001
+after_9,o002,r1=FAILED,0,0,r1:committed:o002
+after_9,o003,delivered,1,0,r2:committed:o003 r2:delivered:o003
+before_7,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+before_7,o002,delivered,1,0,r3:committed:o002 r3:delivered:o002
+before_7,o003,delivered,1,1,r2:committed:o003 r2:released:o003 r4:committed:o003~1 r4:delivered:o003~1
+before_8,o001,delivered,1,0,r2:committed:o001 r2:delivered:o001
+before_8,o002,delivered,1,1,r1:committed:o002 r1:released:o002 r4:committed:o002~1 r4:delivered:o002~1
+before_8,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+before_9,o001,delivered,1,0,r2:committed:o001 r2:delivered:o001
+before_9,o002,delivered,1,1,r1:committed:o002 r1:released:o002 r4:committed:o002~1 r4:delivered:o002~1
+before_9,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+delay_7,o001,delivered,2,0,r1:committed:o001 r2:committed:o001 r1:delivered:o001 r2:delivered:o001
+delay_7,o002,delivered,2,0,r3:committed:o002 r4:committed:o002 r3:delivered:o002 r4:delivered:o002
+delay_7,o003,"r1=TO_PICKUP,r2=TO_PICKUP",0,0,r1:committed:o003 r2:committed:o003
+delay_8,o001,delivered,2,0,r1:committed:o001 r2:committed:o001 r1:delivered:o001 r2:delivered:o001
+delay_8,o002,delivered,2,0,r3:committed:o002 r4:committed:o002 r3:delivered:o002 r4:delivered:o002
+delay_8,o003,delivered,1,0,r1:committed:o003 r2:committed:o003 r2:delivered:o003
+delay_9,o001,delivered,2,0,r1:committed:o001 r2:committed:o001 r1:delivered:o001 r2:delivered:o001
+delay_9,o002,delivered,2,0,r3:committed:o002 r4:committed:o002 r3:delivered:o002 r4:delivered:o002
+delay_9,o003,delivered,1,0,r1:committed:o003 r2:committed:o003 r2:delivered:o003
+lag_7,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+lag_7,o002,delivered,1,0,r2:committed:o002 r2:delivered:o002
+lag_7,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+lag_8,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+lag_8,o002,delivered,1,0,r2:committed:o002 r2:delivered:o002
+lag_8,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+lag_9,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+lag_9,o002,delivered,1,0,r2:committed:o002 r2:delivered:o002
+lag_9,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+partition_7,o001,delivered,1,0,r3:committed:o001 r3:delivered:o001
+partition_7,o002,delivered,1,0,r1:committed:o002 r1:delivered:o002
+partition_7,o003,delivered,1,0,r4:committed:o003 r4:delivered:o003
+partition_8,o001,delivered,1,0,r2:committed:o001 r2:delivered:o001
+partition_8,o002,delivered,1,0,r1:committed:o002 r1:delivered:o002
+partition_8,o003,delivered,1,0,r4:committed:o003 r4:delivered:o003
+partition_9,o001,delivered,1,0,r2:committed:o001 r2:delivered:o001
+partition_9,o002,delivered,1,0,r1:committed:o002 r1:delivered:o002
+partition_9,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+permanent_7,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+permanent_7,o002,delivered,1,0,r3:committed:o002 r3:delivered:o002
+permanent_7,o003,delivered,1,0,r4:committed:o003 r4:delivered:o003
+permanent_8,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+permanent_8,o002,delivered,1,0,r3:committed:o002 r3:delivered:o002
+permanent_8,o003,delivered,1,0,r4:committed:o003 r4:delivered:o003
+permanent_9,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+permanent_9,o002,delivered,1,0,r3:committed:o002 r3:delivered:o002
+permanent_9,o003,delivered,1,0,r4:committed:o003 r4:delivered:o003
+slowfeed_7,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+slowfeed_7,o002,delivered,1,0,r2:committed:o002 r2:delivered:o002
+slowfeed_7,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+slowfeed_8,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+slowfeed_8,o002,delivered,1,0,r2:committed:o002 r2:delivered:o002
+slowfeed_8,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003
+slowfeed_9,o001,delivered,1,0,r1:committed:o001 r1:delivered:o001
+slowfeed_9,o002,delivered,1,0,r2:committed:o002 r2:delivered:o002
+slowfeed_9,o003,delivered,1,0,r3:committed:o003 r3:delivered:o003

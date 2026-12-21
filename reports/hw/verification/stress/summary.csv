@@ -1,0 +1,7 @@
+run,seed,time,orders_created,orders_delivered,duplicates,prevented,resolved,path_conflicts
+base_7,7,599.45,7,6,21,0,0,70
+base_8,8,599.45,6,4,12,0,0,36
+base_9,9,599.45,9,7,20,0,0,62
+guard_7,7,599.9,7,7,0,15,0,2
+guard_8,8,599.45,6,4,0,13,0,1
+guard_9_repeat,9,599.45,9,7,0,17,0,1

@@ -1,0 +1,8 @@
+[world-5] [WARN] [1797795081.051815462] [world]: [t=75.4] r2: stop
+[controller_server-23] [ERROR] [1797795111.591169431] [r2.controller_server]: Failed to make progress
+[controller_server-23] [ERROR] [1797795142.251044744] [r2.controller_server]: Failed to make progress
+[controller_server-23] [ERROR] [1797795172.955268477] [r2.controller_server]: Failed to make progress
+[run_check-43] [INFO] [1797795187.586791133] [run_check]: ИТОГ {"time": 179.49, "orders_created": 13, "orders_open": 8, "orders_delivered": 2, "throughput_per_min": 0.669, "lead_time_mean": 142.94, "lead_time_max": 154.24, "wait_commit_mean": 41.82, "prevented": 0, "resolved": 0, "duplicates": 0, "releases": 0, "path_conflicts": 0, "seed": 7, "faults": "75:r2:stop"}
+[bridge-39] [ERROR] [1797795188.390056082] [r3.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004
+[bridge-27] [ERROR] [1797795188.567936236] [r2.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004
+[bridge-15] [ERROR] [1797795188.658358389] [r1.bridge.action_server]: Error raised in execute callback: Failed get goal status array: feedback publisher is invalid, at ./src/rcl_action/action_server.c:1004

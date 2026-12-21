@@ -50,3 +50,39 @@ class Claims:
     def packet(self):
         return {oid: [t, owner, sorted(self.acks[oid])]
                 for oid, (t, owner) in self.best.items()}
+
+
+def recovery_owner(names, age, timeout, slot):
+    """Exclusive middle half of each slot. Requires bounded WMS/clock delay."""
+    if timeout <= 0 or slot <= 0:
+        raise ValueError("positive recovery timeout and slot required")
+    if age < timeout:
+        return None
+    index, phase = divmod(age - timeout, slot)
+    if slot / 4 <= phase < 3 * slot / 4:
+        return names[int(index) % len(names)]
+    return None
+
+
+def validate_recovery(config, period):
+    """The bound includes the event, snapshot refresh, delivery and clock skew."""
+    import math
+    slot = float(config["slot"])
+    timeout = float(config["timeout"])
+    bound = float(config.get("update_bound", 0))
+    if (not all(math.isfinite(x) for x in (period, timeout, slot, bound))
+            or period <= 0 or timeout <= 0 or bound < 0
+            or slot / 2 <= period or slot / 4 <= bound):
+        raise ValueError("Recovery requires a positive timeout and a slot large enough "
+                         "for the auction period and the declared update bound")
+
+
+def conflict(local, peer):
+    """Compare two live assignments of the same version on the executor."""
+    if not local or not peer or local["id"] != peer["id"] or local["robot"] == peer["robot"]:
+        return None
+    if local["loaded"]:
+        return "both_loaded" if peer["loaded"] else None
+    if peer["loaded"] or (peer["at"], peer["robot"]) < (local["at"], local["robot"]):
+        return "yielded"
+    return None

@@ -1,0 +1,36 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5   38G   27G  8.9G  75% /
+ Container docker-urrts-run-56f9ec63debd Creating
+ Container docker-urrts-run-56f9ec63debd Created
+
+== Файлы тестов не изменены ==
+  [OK]   все 11 файлов совпадают с выданными
+
+== ДЗ: hw/urrts_ws ==
+  [OK]   colcon build: 5 packages finished
+  [OK]   test_cbba_core: пройдено 7
+  [OK]   test_executor_core: пройдено 8
+  [OK]   test_traffic_core: пройдено 7
+
+Подробный вывод: /tmp/urrts_tests.i2wE
+
+Итог: ошибок 0, замечаний 0
+Starting >>> urrts_interfaces
+Finished <<< urrts_interfaces [2.25s]
+Starting >>> urrts_sim
+Finished <<< urrts_sim [3.50s]
+Starting >>> urrts_fleet
+Finished <<< urrts_fleet [3.02s]
+Starting >>> urrts_bringup
+Starting >>> urrts_webots
+Finished <<< urrts_webots [1.88s]
+Finished <<< urrts_bringup [1.90s]
+
+Summary: 5 packages finished [10.9s]
+ros-jazzy-nav2-bt-navigator	1.3.14-1noble.20261109.090516
+...............................................                          [100%]
+47 passed in 0.51s
+accepted TO_PICKUP True (3, 0) 15
+home exit before pickup True
+pending TO_PICKUP True (3, 0) 15
+home exit before pickup True

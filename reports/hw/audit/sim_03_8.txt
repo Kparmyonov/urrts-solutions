@@ -1,0 +1,73 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-19-11-34-56-583568-916f0e8b732f-3286
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sim2d-1]: process started with pid [3289]
+[INFO] [order_source-2]: process started with pid [3290]
+[INFO] [cbba-3]: process started with pid [3291]
+[INFO] [executor-4]: process started with pid [3292]
+[INFO] [traffic-5]: process started with pid [3293]
+[INFO] [cbba-6]: process started with pid [3294]
+[INFO] [executor-7]: process started with pid [3295]
+[INFO] [traffic-8]: process started with pid [3296]
+[INFO] [cbba-9]: process started with pid [3297]
+[INFO] [executor-10]: process started with pid [3298]
+[INFO] [traffic-11]: process started with pid [3299]
+[INFO] [run_check-12]: process started with pid [3300]
+[order_source-2] [WARN] [1797680096.988911624] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[order_source-2] [WARN] [1797680096.988932053] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[cbba-3] [WARN] [1797680096.997608019] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[cbba-3] [WARN] [1797680096.997622547] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[sim2d-1] [WARN] [1797680097.049245671] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[sim2d-1] [WARN] [1797680097.049261862] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[traffic-8] [WARN] [1797680097.110050213] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[traffic-8] [WARN] [1797680097.110072637] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[executor-4] [WARN] [1797680097.110364619] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[executor-4] [WARN] [1797680097.110374117] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[run_check-12] [WARN] [1797680097.134808176] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[run_check-12] [WARN] [1797680097.134834637] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[cbba-9] [WARN] [1797680097.148250741] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[cbba-9] [WARN] [1797680097.148272463] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[traffic-5] [WARN] [1797680097.150758079] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[traffic-5] [WARN] [1797680097.150770753] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[traffic-11] [WARN] [1797680097.157019376] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[traffic-11] [WARN] [1797680097.157036268] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[cbba-6] [WARN] [1797680097.157516904] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[cbba-6] [WARN] [1797680097.157529227] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[sim2d-1] [INFO] [1797680097.165727814] [sim2d]: склад 10x16, роботов 3, ускорение 2.0
+[executor-7] [WARN] [1797680097.223190412] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[executor-7] [WARN] [1797680097.223203457] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[executor-10] [WARN] [1797680097.236306949] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[executor-10] [WARN] [1797680097.236325214] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[run_check-12] [INFO] [1797680097.357369182] [run_check]: прогон 600 с модельного времени, отказов: 0
+[order_source-2] [WARN] [1797680271.632648866] [order_source]: заказ o013 закреплён дважды: ['r1'] и r2
+[run_check-12] [INFO] [1797680397.411870864] [run_check]: ИТОГ {"time": 599.45, "orders_created": 20, "orders_open": 1, "orders_delivered": 17, "throughput_per_min": 1.702, "lead_time_mean": 135.49, "lead_time_max": 359.55, "wait_commit_mean": 51.45, "duplicates": 1, "releases": 0, "path_conflicts": 0, "seed": 8, "faults": ""}
+[INFO] [run_check-12]: process has finished cleanly [pid 3300]
+[INFO] [traffic-11]: sending signal 'SIGINT' to process[traffic-11]
+[INFO] [executor-10]: sending signal 'SIGINT' to process[executor-10]
+[INFO] [cbba-9]: sending signal 'SIGINT' to process[cbba-9]
+[INFO] [traffic-8]: sending signal 'SIGINT' to process[traffic-8]
+[INFO] [executor-7]: sending signal 'SIGINT' to process[executor-7]
+[INFO] [cbba-6]: sending signal 'SIGINT' to process[cbba-6]
+[INFO] [traffic-5]: sending signal 'SIGINT' to process[traffic-5]
+[INFO] [executor-4]: sending signal 'SIGINT' to process[executor-4]
+[INFO] [cbba-3]: sending signal 'SIGINT' to process[cbba-3]
+[INFO] [order_source-2]: sending signal 'SIGINT' to process[order_source-2]
+[INFO] [sim2d-1]: sending signal 'SIGINT' to process[sim2d-1]
+[sim2d-1] [WARN] [1797680397.585810113] [sim2d.action_server]: Failed to send result response (the client may have gone away)
+[sim2d-1] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[traffic-8] [WARN] [1797680397.603775376] [r2.traffic.action_server]: Failed to send result response (the client may have gone away)
+[traffic-8] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[traffic-11] [WARN] [1797680397.607049591] [r3.traffic.action_server]: Failed to send result response (the client may have gone away)
+[traffic-11] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[traffic-5] [WARN] [1797680397.643526314] [r1.traffic.action_server]: Failed to send result response (the client may have gone away)
+[traffic-5] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[INFO] [cbba-3]: process has finished cleanly [pid 3291]
+[INFO] [executor-10]: process has finished cleanly [pid 3298]
+[INFO] [cbba-6]: process has finished cleanly [pid 3294]
+[INFO] [executor-7]: process has finished cleanly [pid 3295]
+[INFO] [cbba-9]: process has finished cleanly [pid 3297]
+[INFO] [order_source-2]: process has finished cleanly [pid 3290]
+[INFO] [executor-4]: process has finished cleanly [pid 3292]
+[INFO] [sim2d-1]: process has finished cleanly [pid 3289]
+[INFO] [traffic-8]: process has finished cleanly [pid 3296]
+[INFO] [traffic-11]: process has finished cleanly [pid 3299]
+[INFO] [traffic-5]: process has finished cleanly [pid 3293]

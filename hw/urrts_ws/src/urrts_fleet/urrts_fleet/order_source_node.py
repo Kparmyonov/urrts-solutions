@@ -2,7 +2,7 @@
 
 Заказы появляются пуассоновским потоком (зерно — параметр seed), публикуются
 в /fleet/orders (открытые и доставленные). Роботы сообщают о событиях в
-/fleet/events (JSON: robot, event = committed | released | delivered, order).
+/fleet/events (JSON: robot, event = committed | prevented | yielded | both_loaded | released | delivered, order).
 Возвращённый в аукцион заказ переиздаётся с новым идентификатором «id~k».
 
 Метрики публикуются в /fleet/metrics (JSON) раз в секунду и пишутся в log_dir.
@@ -45,6 +45,10 @@ class OrderSource(Node):
         self.info = {}          # базовый id -> словарь метрик заказа
         self.commits = {}       # текущий id -> множество роботов, закрепивших
         self.duplicates = 0
+        self.departed = set()
+        self.prevented = set()
+        self.resolved = set()
+        self.release_requested = set()
         self.releases = 0
         self.conflicts = 0
         self.counter = 0
@@ -97,11 +101,29 @@ class OrderSource(Node):
                 self.duplicates += 1
                 self.get_logger().warn("заказ %s закреплён дважды: %s и %s" % (oid, sorted(owners), rob))
             owners.add(rob)
+            if (oid, rob) in self.departed or self.info[b]["delivered"] is not None:
+                return
             self.open.pop(oid, None)
             if self.info[b]["committed"] is None:
                 self.info[b]["committed"] = t
                 self.info[b]["robot"] = rob
-        elif kind == "released":
+        elif kind == "prevented":
+            self.prevented.add((oid, rob))
+        elif kind in ("yielded", "released"):
+            if (oid, rob) in self.departed:
+                return
+            self.departed.add((oid, rob))
+            if kind == "yielded":
+                self.resolved.add((oid, rob))
+                if ev.get("winner") and self.info[b]["delivered"] is None:
+                    self.info[b]["robot"] = ev["winner"]
+            else:
+                self.release_requested.add(oid)
+            # Keep commits intact for the original duplicate counter.
+            active = [r for r in self.commits.get(oid, ()) if (oid, r) not in self.departed]
+            if active or oid not in self.release_requested or self.info[b]["delivered"] is not None:
+                return
+            self.release_requested.remove(oid)
             self.releases += 1
             self.open.pop(oid, None)
             k = self.info[b]["reissues"] + 1
@@ -113,6 +135,7 @@ class OrderSource(Node):
             self.open[nid] = o
         elif kind == "delivered":
             if self.info[b]["delivered"] is None:
+                self.info[b]["robot"] = rob
                 self.info[b]["delivered"] = t
                 self.done.append(oid)
 
@@ -131,6 +154,8 @@ class OrderSource(Node):
             "lead_time_mean": round(sum(lead) / len(lead), 2) if lead else None,
             "lead_time_max": round(max(lead), 2) if lead else None,
             "wait_commit_mean": round(sum(wait) / len(wait), 2) if wait else None,
+            "prevented": len(self.prevented),
+            "resolved": len(self.resolved),
             "duplicates": self.duplicates,
             "releases": self.releases,
             "path_conflicts": self.conflicts,

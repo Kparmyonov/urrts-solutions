@@ -146,10 +146,17 @@ class CbbaAgent:
         Возвращает True, если что-либо изменилось."""
         # >>> STUDENT ДЗ-э2-шаг2: как cbba_consensus в ПР3, но по словарям и только со свежими соседями.
         # >>> Не забудьте обновить self.last_heard[робот] = stamp для свежих состояний.
+        # A relay's own stamp is not evidence that the bid owner is alive.
+        # Only a newer direct message can reinstate an expired winner.
+        if not hasattr(self, "_silent"):
+            self._silent = set()
         fresh = {}
         for name, st in neighbour_states.items():
-            if now - st["stamp"] <= stale_after:
+            if (now - st["stamp"] <= stale_after
+                    and st["stamp"] >= self.last_heard.get(name, -math.inf)):
                 fresh[name] = st
+                if st["stamp"] > self.last_heard.get(name, -math.inf):
+                    self._silent.discard(name)
                 self.last_heard[name] = st["stamp"]
 
         old = (dict(self.y), dict(self.z), list(self.bundle), set(self.committed))
@@ -165,6 +172,8 @@ class CbbaAgent:
             for st in fresh.values():
                 yk = st["y"].get(oid, 0.0)
                 zk = st["z"].get(oid, "")
+                if not zk or zk in self._silent:
+                    continue
                 if yk > best_y:
                     best_y, best_z = yk, zk
                 elif yk == best_y and zk != "" and (best_z == "" or zk < best_z):
@@ -202,9 +211,14 @@ class CbbaAgent:
 
             last = self.last_heard.get(winner, self._first_forget_time)
 
-            if now - last >= lost_after:
+            # ROS time is integral nanoseconds. Subtracting binary floats
+            # can postpone a release by one entire auction period.
+            if round(now * 1e9) - round(last * 1e9) >= round(lost_after * 1e9):
                 self.y[oid] = 0.0
                 self.z[oid] = ""
+                if not hasattr(self, "_silent"):
+                    self._silent = set()
+                self._silent.add(winner)
                 released.append(oid)
 
         return released

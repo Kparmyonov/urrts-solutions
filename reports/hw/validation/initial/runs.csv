@@ -1,0 +1,4 @@
+run,scale,duration,metric_time,created,delivered,open,releases,duplicates,repeat_commit,repeat_delivery,path_conflicts,same,swap,near,overlap,far,grants,empty_grants,age_p95,failure,stop,state,claims,yields
+r4_7,1,14,13.35,6,0,3,0,0,0,0,0,0,0,0,0,0,19,2,0.1,2.25,2.25,IDLE,0,0
+r4_8,1,14,13.3,6,0,3,0,0,0,0,0,0,0,0,0,0,19,6,0.05,2.25,2.25,IDLE,0,0
+r4_9,1,14,13.45,6,0,3,0,0,0,0,0,0,0,0,0,0,19,2,0.05,2.25,2.25,IDLE,0,0

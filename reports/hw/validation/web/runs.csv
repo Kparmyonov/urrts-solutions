@@ -1,0 +1,7 @@
+folder,mode,seed,time,orders_created,orders_delivered,throughput_per_min,lead_time_mean,duplicates,path_conflicts,halt_t,positions,common
+web_repeat,web,7,599.49,26,12,1.201,226.48,0,1,,28159,26
+web,web,8,599.49,20,12,1.201,195.33,0,0,,28169,20
+web,web,9,599.49,25,13,1.301,192.05,0,0,,28187,25
+web,web_fail,7,599.49,26,8,0.801,211.33,0,1,300.256,28174,26
+web,web_fail,8,599.49,20,8,0.801,248.84,0,1,300.256,28142,20
+web,web_fail,9,599.49,25,9,0.901,199.78,0,1,300.256,28164,25

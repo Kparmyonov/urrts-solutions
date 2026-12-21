@@ -1,0 +1,4 @@
+run,counter,samples,cell_pairs,pair,begin,end,min_m,same_cell,stopped,max_mps
+web_7,0,9375,0,,,,,,,r1=0.202 r2=0.202 r3=0.202
+web_8,0,9370,0,,,,,,,r1=0.202 r2=0.202 r3=0.202
+web_9,0,9372,0,,,,,,,r1=0.202 r2=0.202 r3=0.202
